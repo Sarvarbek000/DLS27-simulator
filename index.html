@@ -157,6 +157,36 @@ details summary{cursor:pointer;font-weight:900;font-size:18px}
 .foot{text-align:center;color:#9fb5d6;font-size:12px;padding:6px 0 20px}
 html,body{overscroll-behavior:none}
 body{min-height:var(--tg-viewport-stable-height,100vh);padding-bottom:env(safe-area-inset-bottom)}
+
+/* telefon gorizontal: maketdagidek yonma-yon */
+@media (orientation:landscape) and (max-height:520px){
+ main{padding:8px;gap:10px}
+ .top{padding:6px 12px}.title{font-size:18px}
+ .panel{padding:10px;border-radius:12px}
+ .grid{grid-template-columns:230px 1fr;gap:10px}
+ .card{width:150px;height:200px}.card .o{width:52px;height:52px;font-size:24px;left:12px;top:22px;border-width:4px}.card .up{font-size:14px;right:10px;top:28px}
+ .card .sil{width:80px;height:92px;margin:38px 0 0 34px}.card .nm{font-size:15px;max-width:130px}.card .pos{font-size:11px}
+ .meta{margin-top:6px;padding:6px 8px;font-size:11px}.meta b{font-size:16px}
+ .search{margin-top:6px}.search input{padding:7px 9px;font-size:14px}.filters select{padding:5px;font-size:11px}
+ .res{max-height:150px}
+ .pname{font-size:26px}.ptags{font-size:12px;margin:2px 0 6px}
+ .sg{grid-template-columns:repeat(4,1fr) 150px;gap:6px}
+ .st{padding:4px 2px 4px}.st h4{font-size:10px}.ci{width:46px;font-size:15px;margin-top:3px}.st em{font-size:11px;height:13px;margin-top:1px}
+ .dev{grid-row:1/3;grid-column:5;display:block;text-align:center;padding:8px 4px}.dev h4{font-size:13px}
+ .ring{width:96px;height:96px;margin:6px auto 0}.ring div{width:76px;height:76px;font-size:17px}.ovrnote{margin-top:6px;font-size:11px}.ovrnote b{font-size:14px}
+ .coachrow{grid-template-columns:120px 1fr;gap:8px;margin-top:8px}
+ .tabs{grid-template-columns:1fr;gap:5px;padding:6px}.tab{font-size:11px;padding:8px 2px}
+ .ccs{gap:6px}.cc .t{font-size:14px;padding:4px 0 0}.cc .ic{width:34px;height:38px;font-size:16px;margin:2px auto}.cc .d{font-size:10px;padding:4px 2px}.cc .p{font-size:16px;margin:5px;padding:3px}
+ .btn{padding:7px 10px;font-size:13px}.row{margin-top:6px}
+ .mgrid{grid-template-columns:200px 1fr;gap:10px}
+ #card2{transform:none;margin:0 auto}
+ .kv{gap:5px;margin-top:6px}.kv div{padding:5px 8px;font-size:11px}.kv b{font-size:18px}
+ .mrow{grid-template-columns:110px 34px 1fr 34px 140px 54px;grid-template-areas:none;gap:6px;padding:5px 8px;margin-bottom:5px}
+ .mrow .sl,.mrow .eat,.mrow .mi,.mrow .rg,.mrow .pl,.mrow .val{grid-area:auto}
+ .mrow .sl b{font-size:13px}.mrow .sl small{font-size:9px}.pm{width:34px;height:34px;font-size:22px}
+ .mrow .val{font-size:13px;text-align:left}.mrow .eat{font-size:12px;padding:4px 0}
+ h2{font-size:22px}.sub{font-size:12px;margin-bottom:6px}
+}
 </style>
 </head>
 <body>
