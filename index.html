@@ -2,322 +2,341 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
 <title>DLS27 kuchaytirish simulatori</title>
-<meta name="claude:search" content="Dream League Soccer 2027 o'yinchi kartasini kuchaytirish simulatori: 418 o'yinchi bazasi, Fitness, Technical, Goalkeeping va Special murabbiylar (Common, Rare, Legendary), Special murabbiyni o'yindagidek tanlash yoki erkin tanlash, qo'lda kuchaytirish slayderlari, rivojlanish halqasi, OVR o'sishi va gem xarajati. Pozitsiyaga mos stat vaznlari.">
+<meta name="claude:search" content="Dream League Soccer 2027 jamoa va murabbiylar simulatori: maydonda 11 talik tarkib, zaxira, 418 o'yinchi bazasi, Fitness, Technical, Goalkeeping va Special murabbiylar (Common, Rare, Legendary), rivojlanish halqasi, qo'lda kuchaytirish, o'z o'yinchingizni qo'shish.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: game menu at the club's training ground, bold and quick
-   IDEA: the player card sits beside his stat circles; every coach fills the development ring */
-:root{--bg:#0a1628;--top:#0f2340;--line:#24466f;--panel:#7486ad;--panel2:#8e9fc2;--tile:#6577a0;--deep:#4d5d80;--ink:#33435f;--blue:#3fd0ff;--green:#22e07a;--lime:#8dff2e;--gold:#ffd23f;--red:#ff4d6d}
-*{box-sizing:border-box;margin:0}
-html{background:var(--bg)}
-body{font-family:Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#1d3a63,var(--bg) 70%) fixed;min-height:100vh;-webkit-tap-highlight-color:transparent}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
-button:disabled{cursor:not-allowed;opacity:.45}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(#0f2340,#0b1a30);border-bottom:2px solid var(--line)}
-.title{font-weight:900;font-size:clamp(18px,3.4vw,28px);letter-spacing:.5px}
-.title span{color:var(--blue)}
-.pills{margin-left:auto;display:flex;gap:8px;align-items:center}
-.disc{background:#163257;border:2px solid #3fb4ff;border-radius:10px;padding:4px 8px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
-.disc select{background:#0b1a30;border:0;border-radius:6px;padding:3px 4px;font-weight:800}
-.gem{background:linear-gradient(#3fb4ff,#1b7fe0);border-radius:10px;padding:5px 12px;font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px;box-shadow:inset 0 -4px #135fb0;white-space:nowrap}
-.gem i{width:18px;height:15px;background:linear-gradient(135deg,#bff3ff,#3ec4ff 50%,#1886e6);clip-path:polygon(20% 0,80% 0,100% 35%,50% 100%,0 35%)}
-main{max-width:1500px;margin:0 auto;padding:14px;display:grid;gap:16px}
-.panel{background:linear-gradient(var(--panel2),var(--panel));border-radius:16px;padding:16px;box-shadow:0 10px 24px #0008;border:3px solid #a9b8d6}
-.grid{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-h2{font-weight:900;font-size:clamp(22px,4vw,34px);letter-spacing:.5px;text-shadow:0 3px #0004}
-h2 span{color:#0a3d91;text-shadow:none}
-.sub{color:#fff;font-weight:600;font-size:14px;margin:2px 0 12px}
-/* card */
-.card{width:220px;height:292px;margin:0 auto;position:relative;background:linear-gradient(160deg,#ffe27a,#f6b51e 55%,#e09412);clip-path:polygon(0 6%,50% 0,100% 6%,100% 78%,50% 100%,0 78%);display:flex;flex-direction:column;align-items:center}
-.card.sp{background:linear-gradient(160deg,#c7f0ff,#4fb8ff 50%,#2357d8)}
-.card.rare{background:linear-gradient(160deg,#eef3fb,#b9c6dc 55%,#8b9bb8)}
-.card .o{position:absolute;left:18px;top:34px;width:76px;height:76px;border-radius:50%;background:#2f7fd0;border:6px solid var(--green);display:grid;place-items:center;font-weight:900;font-size:36px;text-shadow:0 2px #0005}
-.card .up{position:absolute;right:16px;top:40px;background:var(--green);color:#06301a;font-weight:900;font-size:20px;border-radius:8px;padding:2px 8px}
-.card .sil{width:120px;height:140px;margin:56px 0 0 50px;background:radial-gradient(circle at 50% 30%,#fff9 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#fff9 0 48%,transparent 49%)}
-.card .nm{font-weight:900;font-size:21px;color:#1d1d1d;margin-top:2px;max-width:190px;text-align:center;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .pos{background:#e2365b;color:#fff;font-weight:900;font-size:15px;padding:1px 9px;border-radius:5px;margin-top:5px}
-.meta{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;margin-top:12px;background:var(--deep);border-radius:12px;padding:10px 12px;font-size:13px;color:#dbe5f5}
-.meta b{display:block;font-size:22px;color:#fff;font-weight:900}
-.badge{display:inline-block;background:#f2b705;color:#1a1400;font-weight:900;border-radius:6px;padding:2px 8px;font-size:12px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
-.search{position:relative;margin-top:12px}
-.search input{width:100%;background:#fff;color:#1b2840;border:0;border-radius:10px;padding:11px 12px;font-weight:700;font-size:16px}
-.filters{display:flex;gap:6px;margin-top:8px}
-.filters select{flex:1;min-width:0;background:var(--ink);border:0;border-radius:8px;padding:8px;font-weight:700;font-size:13px}
-.res{margin-top:8px;max-height:260px;overflow:auto;display:grid;gap:5px}
-.prow{display:grid;grid-template-columns:40px 1fr auto;gap:8px;align-items:center;text-align:left;background:var(--ink);border-radius:9px;padding:6px 8px}
-.prow.on{outline:2px solid var(--gold)}
-.prow .o{font-weight:900;font-size:18px;background:#2f7fd0;border-radius:8px;text-align:center;padding:3px 0}
-.prow .n{font-weight:800;font-size:14px;line-height:1.15}
-.prow small{display:block;color:#c9d5ea;font-size:11px;font-weight:600}
-.ty{font-size:10px;font-weight:900;border-radius:5px;padding:2px 6px;background:#b9c6dc;color:#1b2840;white-space:nowrap}
-.ty.L{background:#f2b705;color:#1a1400}.ty.S{background:#4fb8ff;color:#06203d}
-.note{font-size:12px;color:#dbe5f5;margin-top:8px;line-height:1.45}
-/* stats */
-.pname{text-align:center;font-weight:900;font-size:clamp(26px,5vw,50px);letter-spacing:1px;text-shadow:0 4px #0004;line-height:1.05}
-.ptags{text-align:center;color:var(--gold);font-weight:800;font-size:14px;margin:4px 0 12px}
-.sg{display:grid;grid-template-columns:repeat(4,1fr) 230px;grid-template-rows:auto auto;gap:10px}
-.st{background:var(--tile);border-radius:10px;text-align:center;padding:8px 2px 10px}
-.st h4{font-size:clamp(10px,1.5vw,14px);font-weight:900;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ci{width:clamp(54px,8vw,84px);aspect-ratio:1;border-radius:50%;background:#3b4658;margin:6px auto 0;display:grid;place-items:center;font-weight:900;font-size:clamp(16px,2.6vw,28px)}
-.st em{display:block;font-style:normal;color:var(--lime);font-weight:900;font-size:13px;height:16px;margin-top:3px}
-.v90{color:#2ee6d6}.v80{color:#38e04a}.v70{color:var(--gold)}.v60{color:#ff9a2e}.v0{color:var(--red)}
-.ci.max{background:linear-gradient(#fff1a8,#e0b021);color:#1a1400;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);border-radius:0;padding-top:6px}
-.dev{grid-row:1/3;grid-column:5;background:var(--tile);border-radius:10px;text-align:center;padding:12px 6px}
-.dev h4{font-size:18px;font-weight:900}
-.ring{width:150px;height:150px;margin:12px auto 0;border-radius:50%;background:conic-gradient(var(--green) 0 var(--p),#39465c var(--p));display:grid;place-items:center;transition:background .3s}
-.ring div{width:118px;height:118px;border-radius:50%;background:#39465c;display:grid;place-items:center;font-weight:900;font-size:28px}
-.ovrnote{margin-top:10px;font-size:14px}.ovrnote b{color:var(--gold);font-size:19px}
-@media(max-width:700px){.sg{grid-template-columns:repeat(4,1fr)}.dev{grid-row:auto;grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;text-align:left;padding:10px 14px}.ring{width:96px;height:96px;margin:0;grid-row:1/3}.ring div{width:74px;height:74px;font-size:18px}.dev h4{align-self:end}.ovrnote{margin:0;align-self:start}}
-/* coaches */
-.coachrow{display:grid;grid-template-columns:200px 1fr;gap:12px;margin-top:14px}
-@media(max-width:700px){.coachrow{grid-template-columns:1fr}}
-.tabs{display:grid;gap:8px;background:var(--deep);border-radius:12px;padding:10px;align-content:start}
-@media(max-width:700px){.tabs{grid-template-columns:repeat(4,1fr);gap:5px;padding:6px}}
-.tab{background:var(--ink);border-radius:9px;padding:11px 6px;font-weight:900;font-size:14px;text-align:center;box-shadow:inset 0 -3px #26334a}
-@media(max-width:700px){.tab{font-size:11px;padding:9px 2px}}
-.tab.on{background:linear-gradient(#5cc6ff,#1f86e6);box-shadow:inset 0 -3px #145fae}
-.ccs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cc{border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 14px #0006;text-align:center}
-.cc .t{font-weight:900;font-size:clamp(15px,2.4vw,24px);padding:7px 0 2px}
-.cc .ic{width:52px;height:58px;margin:4px auto;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;font-size:24px}
-.cc .d{margin:0 8px;border-radius:7px;padding:7px 4px;font-size:12px;line-height:1.45;flex:1}
-.cc .p{margin:8px;border-radius:9px;background:linear-gradient(#5cc6ff,#1f86e6);padding:6px 2px;font-weight:900;font-size:22px;box-shadow:inset 0 -4px #145fae}
-.cc .p del{font-size:13px;opacity:.75;margin-left:4px}.cc .p small{display:block;font-size:10px;font-weight:700}
-.com{background:linear-gradient(#fbd3b6,#f09a6c)}.com .t{color:#7a2e00}.com .ic{background:#5b2a12}.com .d{background:#de7f55}
-.rar{background:linear-gradient(#a8d8ff,#4c8fe6)}.rar .t{color:#0b3d91}.rar .ic{background:#0f2f66}.rar .d{background:#4c79d8}
-.leg{background:linear-gradient(#ffeaa0,#d9b13a)}.leg .t{color:#4d3a00}.leg .ic{background:#4a3a0d}.leg .d{background:#b08d2a}
-.cc:disabled{filter:grayscale(.7)}
-.mode{display:flex;gap:6px;margin-bottom:10px;background:var(--deep);border-radius:10px;padding:5px}
-.mode button{flex:1;border-radius:8px;padding:9px 4px;font-weight:900;font-size:13px}
-.mode button.on{background:linear-gradient(#8dff2e,#3cc21a);color:#0f2a05}
-.box{background:var(--deep);border-radius:12px;padding:12px;margin-top:12px}
-.box h3{font-weight:900;font-size:18px;margin-bottom:6px}
-.pair{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0}
-.opt{background:var(--tile);border:3px solid transparent;border-radius:12px;padding:10px 16px;min-width:110px;font-weight:900}
-.opt b{display:block;font-size:20px}.opt .ci{width:54px;font-size:18px;margin:6px auto}
-.opt small{display:block;font-size:11px;color:#e8eefa}
-.opt.sel{border-color:var(--lime)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chip{background:var(--ink);border-radius:8px;padding:8px 10px;font-weight:800;font-size:13px}
-.chip.on{background:linear-gradient(#8dff2e,#3cc21a);color:#0f2a05}
-.cnt{font-weight:900;font-size:26px;text-align:center}
-.btn{border-radius:10px;padding:11px 14px;font-weight:900;font-size:15px;background:var(--ink);box-shadow:inset 0 -4px #26334a}
-.btn.go{background:linear-gradient(#8dff2e,#3cc21a);color:#0f2a05;box-shadow:inset 0 -4px #2a8f12}
-.btn.blue{background:linear-gradient(#5cc6ff,#1f86e6);box-shadow:inset 0 -4px #145fae}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row .btn{flex:1}
-.result{background:#0d1b30;border-radius:10px;padding:10px;margin-top:10px}
-.rl{display:grid;grid-template-columns:110px 1fr 54px 48px;align-items:center;gap:6px;margin:4px 0;font-weight:900;font-size:12px}
-.rl .lb{background:#7cf04a;color:#0f2a05;border-radius:4px;padding:3px 6px;text-transform:uppercase;font-size:11px}
-.rl .tr{height:12px;background:#33435f;border-radius:6px;overflow:hidden}.rl .tr i{display:block;height:100%;background:repeating-linear-gradient(120deg,#33e07a 0 12px,#7ff0b0 12px 24px)}
-.rl .vv{background:#000;color:#fff;border-radius:4px;padding:2px 4px;text-align:right}
-.rl .gg{background:#fff;color:#000;border-radius:4px;padding:2px 4px;text-align:center}
-.log{list-style:none;padding:0;margin-top:8px;max-height:180px;overflow:auto;font-size:13px}
-.log li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff22}
-.log li span:last-child{color:var(--gold);font-weight:800;white-space:nowrap}
-/* manual */
-.mgrid{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
-@media(max-width:900px){.mgrid{grid-template-columns:1fr}}
-.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.kv div{background:var(--deep);border-radius:10px;padding:8px 12px;font-size:13px;color:#dbe5f5}
-.kv b{display:block;font-size:26px;color:#fff;font-weight:900}
-.kv .g b{color:var(--lime)}.kv .c b{color:var(--gold)}
-.mrow{display:grid;grid-template-columns:150px 44px 1fr 44px 170px 70px;align-items:center;gap:10px;background:var(--tile);border-radius:10px;padding:8px 12px;margin-bottom:8px}
-.mrow .sl b{display:block;font-size:17px;font-weight:900}.mrow .sl small{font-size:11px;color:#e8eefa}
-.pm{width:44px;height:44px;border-radius:10px;background:linear-gradient(#5cc6ff,#1f86e6);box-shadow:inset 0 -4px #145fae;font-size:28px;font-weight:900;line-height:1}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:16px;border-radius:8px;background:linear-gradient(90deg,var(--green) 0 var(--p,0%),#39465c var(--p,0%));outline-offset:4px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:5px solid var(--green);box-shadow:0 2px 5px #0007}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--green)}
-.mrow .val{font-size:17px;font-weight:700;white-space:nowrap}.mrow .val b{font-weight:900}.mrow .val em{font-style:normal;color:var(--lime);font-weight:900;margin-left:4px}
-.mrow .eat{background:var(--ink);border-radius:8px;text-align:center;padding:6px 0;font-weight:900;font-size:15px;color:var(--gold)}
-@media(max-width:700px){.mrow{grid-template-columns:44px 1fr 44px;grid-template-areas:"sl sl eat" "mi rg pl" "val val val";gap:6px 8px}.mrow .sl{grid-area:sl}.mrow .eat{grid-area:eat;padding:4px 8px}.mrow .mi{grid-area:mi}.mrow .rg{grid-area:rg}.mrow .pl{grid-area:pl}.mrow .val{grid-area:val;text-align:center;font-size:15px}}
-.prog{background:var(--deep);border-radius:12px;padding:12px 14px;margin-top:6px}
-.prog .tt{display:flex;justify-content:space-between;font-weight:900;font-size:17px;margin-bottom:8px;gap:8px;flex-wrap:wrap}
-.bar{height:26px;border-radius:9px;background:var(--ink);position:relative;overflow:hidden}
-.bar i{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(120deg,#33e07a 0 22px,#7ff0b0 22px 44px);transition:width .25s}
-.bar s{position:absolute;top:0;bottom:0;width:2px;background:#ffffff40}
-.marks{display:flex;justify-content:space-between;font-size:11px;color:#c9d5ea;margin-top:4px}
-table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
-th,td{padding:6px 5px;border-bottom:1px solid #ffffff22;text-align:center}th:first-child,td:first-child{text-align:left}
-th{color:var(--gold)}
-details summary{cursor:pointer;font-weight:900;font-size:18px}
-.toast{background:#0d1b30;border-left:4px solid var(--lime);border-radius:8px;padding:9px 12px;margin-top:10px;font-weight:700;font-size:14px}
+/* VOICE: matchday dressing-room menu, bold, quick, everything one tap away
+   IDEA: the squad stands on the pitch; every coach you hire leaves a green bar under the card */
+:root{
+  --bg:#0b1a33;--bar:#13284d;--panel:#7486ad;--panel2:#8a9cc2;--tile:#5f7199;--deep:#3e4f74;--ink:#22314f;
+  --blue:#1e9bff;--blue2:#0b6fd6;--green:#22d36b;--lime:#b8f34a;--gold:#ffc83a;--red:#e8343a;--white:#f4f7ff;
+  --com:#f0875a;--rar:#3d8cf0;--leg:#d9a531;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#06101f;color:var(--white);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
+input,select{font:inherit}
 .hide{display:none!important}
-.af{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.af label{font-size:12px;font-weight:700;color:#dbe5f5;display:grid;gap:3px}
-.af input,.af select{background:#fff;color:#1b2840;border:0;border-radius:8px;padding:8px;font-weight:700;font-size:16px;width:100%}
-.prow .del{font-size:11px;color:#ffb3c0;font-weight:800}
-@media(max-width:900px){#card2{transform:scale(.68);margin:-46px auto -46px}}
-.foot{text-align:center;color:#9fb5d6;font-size:12px;padding:6px 0 20px}
-html,body{overscroll-behavior:none}
-body{min-height:var(--tg-viewport-stable-height,100vh);padding-bottom:env(safe-area-inset-bottom)}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{position:relative;width:1200px;height:560px;flex:none;transform-origin:center center;background:var(--bg);overflow:hidden;border-radius:6px}
 
-/* telefon gorizontal: maketdagidek yonma-yon */
-@media (orientation:landscape) and (max-height:520px){
- main{padding:8px;gap:10px}
- .top{padding:6px 12px}.title{font-size:18px}
- .panel{padding:10px;border-radius:12px}
- .grid{grid-template-columns:230px 1fr;gap:10px}
- .card{width:150px;height:200px}.card .o{width:52px;height:52px;font-size:24px;left:12px;top:22px;border-width:4px}.card .up{font-size:14px;right:10px;top:28px}
- .card .sil{width:80px;height:92px;margin:38px 0 0 34px}.card .nm{font-size:15px;max-width:130px}.card .pos{font-size:11px}
- .meta{margin-top:6px;padding:6px 8px;font-size:11px}.meta b{font-size:16px}
- .search{margin-top:6px}.search input{padding:7px 9px;font-size:14px}.filters select{padding:5px;font-size:11px}
- .res{max-height:150px}
- .pname{font-size:26px}.ptags{font-size:12px;margin:2px 0 6px}
- .sg{grid-template-columns:repeat(4,1fr) 150px;gap:6px}
- .st{padding:4px 2px 4px}.st h4{font-size:10px}.ci{width:46px;font-size:15px;margin-top:3px}.st em{font-size:11px;height:13px;margin-top:1px}
- .dev{grid-row:1/3;grid-column:5;display:block;text-align:center;padding:8px 4px}.dev h4{font-size:13px}
- .ring{width:96px;height:96px;margin:6px auto 0}.ring div{width:76px;height:76px;font-size:17px}.ovrnote{margin-top:6px;font-size:11px}.ovrnote b{font-size:14px}
- .coachrow{grid-template-columns:120px 1fr;gap:8px;margin-top:8px}
- .tabs{grid-template-columns:1fr;gap:5px;padding:6px}.tab{font-size:11px;padding:8px 2px}
- .ccs{gap:6px}.cc .t{font-size:14px;padding:4px 0 0}.cc .ic{width:34px;height:38px;font-size:16px;margin:2px auto}.cc .d{font-size:10px;padding:4px 2px}.cc .p{font-size:16px;margin:5px;padding:3px}
- .btn{padding:7px 10px;font-size:13px}.row{margin-top:6px}
- .mgrid{grid-template-columns:200px 1fr;gap:10px}
- #card2{transform:none;margin:0 auto}
- .kv{gap:5px;margin-top:6px}.kv div{padding:5px 8px;font-size:11px}.kv b{font-size:18px}
- .mrow{grid-template-columns:110px 34px 1fr 34px 140px 54px;grid-template-areas:none;gap:6px;padding:5px 8px;margin-bottom:5px}
- .mrow .sl,.mrow .eat,.mrow .mi,.mrow .rg,.mrow .pl,.mrow .val{grid-area:auto}
- .mrow .sl b{font-size:13px}.mrow .sl small{font-size:9px}.pm{width:34px;height:34px;font-size:22px}
- .mrow .val{font-size:13px;text-align:left}.mrow .eat{font-size:12px;padding:4px 0}
- h2{font-size:22px}.sub{font-size:12px;margin-bottom:6px}
-}
+/* ---------- top bar ---------- */
+.top{position:absolute;left:0;right:0;top:0;height:44px;background:linear-gradient(#1a3360,#10264a);display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:2px solid #08152b;z-index:5}
+.ib{width:36px;height:32px;border-radius:7px;background:#28477c;display:grid;place-items:center;font-size:17px;box-shadow:inset 0 -3px 0 #0f2448}
+.ib:active{transform:translateY(1px)}
+.brand{height:32px;padding:0 14px;border-radius:7px;background:linear-gradient(90deg,#9b1525,#d8303d);display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.04em;font-size:14px;font-style:italic}
+.brand small{font-style:normal;font-weight:700;font-size:10px;opacity:.85;background:#0007;padding:2px 6px;border-radius:4px}
+.pill{height:32px;border-radius:7px;display:flex;align-items:center;gap:6px;padding:0 8px 0 10px;font-weight:800;font-size:14px}
+.pill.gem{background:linear-gradient(#2fa6ff,#167ee6);min-width:150px}
+.pill.gem i{font-style:normal;font-size:16px}
+.pill.gem small{font-size:9px;font-weight:700;opacity:.85;line-height:1}
+.pill.disc{background:#28477c;font-size:12px;gap:6px}
+.pill.disc select{background:#0f2448;color:#fff;border:0;border-radius:5px;padding:3px 4px;font-weight:800}
+.pill.tgt{background:#28477c;font-size:11px;font-weight:700;max-width:260px}
+.pill.tgt b{color:var(--lime)}
+.sp{flex:1}
+.mgr{text-align:right;font-size:11px;font-weight:800;line-height:1.25}
+.mgr span{display:block;font-size:10px;font-weight:600;opacity:.8}
 
-html,body{overflow-x:hidden}
-.grid{grid-template-columns:340px minmax(0,1fr)}
-.vnav{display:none;gap:6px;padding:6px 10px;background:#0b1a30;border-bottom:2px solid var(--line);position:sticky;top:var(--toph,52px);z-index:19}
-.vnav button{flex:1;border-radius:9px;padding:8px 4px;font-weight:900;font-size:14px;background:var(--ink);box-shadow:inset 0 -3px #26334a}
-.vnav button.on{background:linear-gradient(#5cc6ff,#1f86e6);box-shadow:inset 0 -3px #145fae}
-@media (max-width:1100px),(orientation:landscape) and (max-height:520px){
- .vnav{display:flex}
- [data-view]:not(.act){display:none!important}
-}
-@media (orientation:landscape) and (max-height:520px){
- .top{position:static}.vnav{top:0;padding:4px 8px}.vnav button{padding:5px 4px;font-size:12px}
- .grid{grid-template-columns:230px minmax(0,1fr)}
-}
+/* ---------- pitch ---------- */
+.pitchbox{position:absolute;left:0;top:44px;width:880px;bottom:0;overflow:hidden;background:
+  radial-gradient(120% 70% at 50% 0%,#1d3a6c 0%,#0b1a33 60%)}
+.turf{position:absolute;left:40px;right:-150px;top:-20px;bottom:-30px;transform:perspective(1400px) rotateX(14deg);transform-origin:50% 100%;
+  background:repeating-linear-gradient(180deg,#3aa63c 0 48px,#349a37 48px 96px);border-radius:8px 8px 0 0;box-shadow:0 0 0 6px #2b7f2e inset}
+.turf::before{content:"";position:absolute;inset:26px 70px 0;border:3px solid #ffffffb0;border-bottom:0}
+.turf::after{content:"";position:absolute;left:50%;top:26px;width:300px;height:110px;margin-left:-150px;border:3px solid #ffffffb0;border-top:0}
+.turf i{position:absolute;left:50%;bottom:-70px;width:180px;height:180px;margin-left:-90px;border:3px solid #ffffffb0;border-radius:50%}
+.turf u{position:absolute;left:50%;bottom:0;width:420px;height:150px;margin-left:-210px;border:3px solid #ffffffb0;border-bottom:0}
+.arrow{position:absolute;width:0;height:0;border-left:34px solid transparent;border-right:34px solid transparent;border-bottom:60px solid #ffffff1c}
+.slots{position:absolute;left:190px;right:0;top:0;bottom:0}
+
+/* ---------- player card (own design) ---------- */
+.pc{position:absolute;width:74px;height:96px;margin:-48px 0 0 -37px;color:#fff;border-radius:10px 10px 18px 18px;padding:0;display:block;
+  background:linear-gradient(160deg,#ffd76a,#d99a1e 60%,#b5780f);box-shadow:0 3px 0 #0006,0 0 0 2px #fff6 inset;transition:transform .12s}
+.pc.rare{background:linear-gradient(160deg,#7dc0ff,#2c78d8 60%,#1b56a8)}
+.pc.sp{background:linear-gradient(160deg,#e7a8ff,#8b3fd1 60%,#5a2398)}
+.pc.cu{background:linear-gradient(160deg,#9ff3c9,#22a874 60%,#147a52)}
+.pc:active{transform:scale(.96)}
+.pc.sel{box-shadow:0 0 0 3px #fff,0 0 18px 4px #7fe0ff}
+.pc.swp{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 3px #b8f34a,0 0 18px 6px #b8f34a}}
+.pc .ov{position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#173018;border:2px solid #b8f34a;font-weight:900;font-size:12px;display:grid;place-items:center;color:#fff}
+.pc .ov.up{border-color:#22d3ff}
+.pc .av{position:absolute;left:50%;top:10px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#ffffffd0 0 30%,#0000 31%),linear-gradient(#0003,#0006);
+  display:grid;place-items:center;font-weight:900;font-size:14px;color:#1b2440}
+.pc .nm{position:absolute;left:3px;right:3px;top:58px;height:16px;background:#0d1a33e6;border-radius:3px;font-size:10px;font-weight:900;line-height:15px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.pc .ps{position:absolute;left:50%;top:76px;transform:translateX(-50%);font-size:9px;font-weight:900;background:var(--red);padding:0 5px;border-radius:3px;line-height:13px}
+.pc .bar{position:absolute;left:8px;right:8px;bottom:-9px;height:6px;background:#0b1428;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px #0008}
+.pc .bar b{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--lime))}
+.pc .lbl{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font-size:9px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap}
+.pc.empty{background:#ffffff22;border:2px dashed #ffffff88;box-shadow:none;font-size:26px;font-weight:900;color:#fff}
+.pc.pcs{position:relative;margin:0;flex:none}
+
+/* ---------- left menu ---------- */
+.lm{position:absolute;left:12px;top:58px;width:168px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.mb{background:linear-gradient(#3b5d9a,#2a4679);border-radius:7px;height:44px;display:flex;align-items:center;gap:10px;padding:0 10px;font-weight:900;font-size:13px;box-shadow:inset 0 -3px 0 #1a2f57}
+.mb .g{font-size:20px;width:26px;text-align:center}
+.mb small{display:block;font-size:11px;opacity:.85}
+.coachbox{background:linear-gradient(#5aa7f0,#3477c9);border-radius:8px;padding:8px;box-shadow:inset 0 -3px 0 #1d4f8f}
+.coachbox h3{font-size:14px;font-weight:900;display:flex;gap:8px;align-items:center}
+.coachbox h3 small{display:block;font-size:9px;font-weight:600;opacity:.9}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.cbt{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8.5px;font-weight:900;letter-spacing:.03em}
+.hex{width:44px;height:48px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;font-size:20px;background:linear-gradient(#e9eef8,#9fb0cd);color:#2a3c63}
+
+/* ---------- substitutes ---------- */
+.subs{position:absolute;right:12px;top:56px;width:300px;bottom:12px;background:#c9d3e6;border-radius:8px;box-shadow:0 0 0 2px #fff4;z-index:3;display:flex;flex-direction:column;overflow:hidden}
+.subs h2{font-size:20px;font-weight:900;text-align:center;padding:8px 0 4px;color:#fff;text-shadow:0 2px 0 #3a4f78;background:linear-gradient(#9fb0d0,#c9d3e6)}
+.subgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:110px;justify-items:center;align-items:center;padding:4px 0 10px;gap:0}
+.subgrid .pc{position:relative;margin:0}
+.subs .cnt{height:30px;background:#fff;color:#22314f;font-weight:800;text-align:center;line-height:30px;font-size:14px}
+.subs .tools{display:flex;gap:6px;padding:6px;background:#aebbd6}
+.subs .tools button{flex:1;height:30px;border-radius:6px;background:#3b5d9a;font-weight:800;font-size:11px;box-shadow:inset 0 -2px 0 #1a2f57}
+
+/* ---------- side panel (player) ---------- */
+.side{position:absolute;left:12px;top:56px;width:290px;bottom:12px;background:var(--panel);border-radius:8px;z-index:6;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 18px #0008}
+.side .x{position:absolute;right:-12px;top:-8px}
+.mini{display:flex;gap:8px;background:linear-gradient(#e9d79a,#d6bd6a);border-radius:6px;padding:6px;color:#1d2540}
+.mini.rare{background:linear-gradient(#b6d6ff,#86b4f0)}
+.mini.sp{background:linear-gradient(#e6c8ff,#c39cf0)}
+.mini h4{font-size:12px;font-weight:900;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.mst{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 4px;text-align:center}
+.mst span{font-size:8px;font-weight:900}
+.mst b{display:grid;place-items:center;width:30px;height:22px;border-radius:11px;font-size:10px;font-weight:900;color:#fff;margin:0 auto}
+.mini .meta{font-size:9px;font-weight:700;margin-top:3px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ab{background:linear-gradient(#4b6597,#364f7f);border-radius:6px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9px;font-weight:900;box-shadow:inset 0 -3px 0 #22365c}
+.ab .g{font-size:18px}
+.ab.on{background:linear-gradient(#36b2ff,#1c86e6)}
+.wide{height:44px;border-radius:6px;background:linear-gradient(#3fb4ff,#1e8ae8);font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 -3px 0 #135fae}
+.wide small{display:block;font-size:9px;font-weight:600;opacity:.85}
+.wide.dk{background:linear-gradient(#4b6597,#364f7f);box-shadow:inset 0 -3px 0 #22365c}
+.wide.gr{background:linear-gradient(#41d97f,#1ea95a);box-shadow:inset 0 -3px 0 #137a3f}
+
+/* ---------- reserves drawer ---------- */
+.res{position:absolute;left:0;top:44px;width:380px;bottom:0;background:#d4dbe9;z-index:7;display:flex;flex-direction:column;box-shadow:6px 0 18px #0009}
+.res h2{font-size:20px;font-weight:900;text-align:center;color:#fff;background:linear-gradient(#7e92bb,#9fb0d0);padding:8px 0 6px;text-shadow:0 2px 0 #3a4f78;position:relative}
+.res h2 .x{position:absolute;right:8px;top:6px}
+.rbar{display:flex;gap:6px;padding:6px 8px;background:#9fb0d0}
+.rbar select,.rbar input{height:28px;border-radius:5px;border:0;padding:0 8px;font-weight:800;font-size:12px;color:#22314f}
+.rbar select{background:#3b5d9a;color:#fff}
+.rbar input{flex:1;min-width:0;background:#fff}
+.rlist{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:118px;justify-items:center;align-items:start;padding:10px 4px 4px;-webkit-overflow-scrolling:touch;user-select:none}
+.rlist .pc{position:relative;margin:0}
+.rlist .pc .lbl{color:#22314f;text-shadow:none}
+.rlist .pc .del{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--red);font-size:11px;font-weight:900;line-height:20px;text-align:center}
+.rlist .pc.intm{opacity:.45}
+.rf{display:flex;gap:4px;padding:6px 8px;background:#9fb0d0}
+.rf button{flex:1;height:32px;border-radius:6px;background:#3b5d9a;font-weight:900;font-size:12px;box-shadow:inset 0 -2px 0 #1a2f57}
+.rf button.on{background:linear-gradient(#36b2ff,#1c86e6)}
+.rnote{font-size:11px;font-weight:700;color:#22314f;padding:4px 10px;background:#fff8}
+
+/* ---------- modal ---------- */
+.ov-bg{position:absolute;inset:0;background:#030a18c8;z-index:20;display:flex;align-items:center;justify-content:center}
+.ov-bg.top{align-items:flex-start;padding-top:48px}
+.x{width:34px;height:34px;border-radius:6px;background:linear-gradient(#ff5a5f,#d61f27);font-weight:900;font-size:18px;box-shadow:inset 0 -3px 0 #8e1016;z-index:2}
+.mtitle{position:absolute;left:22px;top:10px;font-size:34px;font-weight:900;letter-spacing:.01em;text-shadow:0 3px 0 #0008}
+.mclose{position:absolute;right:22px;top:12px}
+.mgems{position:absolute;left:330px;top:14px}
+
+/* coaches */
+.coach{position:absolute;left:22px;right:22px;top:56px;bottom:14px;background:#7f91b6;border-radius:6px;padding:12px;display:grid;grid-template-columns:200px 1fr;grid-template-rows:1fr auto auto;gap:10px}
+.cats{grid-row:1;display:flex;flex-direction:column;gap:8px}
+.cats .grp{background:#5f7199;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.cats .grp h4{font-size:12px;font-weight:700;text-align:center;letter-spacing:.03em;padding:4px 0}
+.cats button{height:38px;border-radius:5px;background:linear-gradient(#4b6597,#364f7f);display:flex;align-items:center;gap:10px;padding:0 10px;font-weight:900;font-size:11px;letter-spacing:.04em;box-shadow:inset 0 -3px 0 #22365c}
+.cats button .g{font-size:16px;width:22px}
+.cats button.on{background:linear-gradient(#36b2ff,#1c86e6);box-shadow:inset 0 -3px 0 #135fae}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-height:0}
+.tier{border-radius:6px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:6px 6px 0;text-align:center}
+.tier.com{background:linear-gradient(#ffb68c,#f08a5d)}.tier.rar{background:linear-gradient(#8ec6ff,#3f8ef0)}.tier.leg{background:linear-gradient(#ffe08a,#d9a531)}
+.tier h3{font-size:19px;font-weight:900;letter-spacing:.04em;color:#7a2d12}
+.tier.rar h3{color:#fff}.tier.leg h3{color:#6b4a06}
+.tier .big{width:96px;height:104px;margin:6px 0 4px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;font-size:44px;background:linear-gradient(#ff9a4a,#b1460f);color:#2b0e00}
+.tier.rar .big{background:linear-gradient(#3a8cff,#0d3f9e);color:#bfe3ff}
+.tier.leg .big{background:linear-gradient(#ffd75a,#9a6c08);color:#4a3200}
+.tier .rules{width:100%;font-size:10.5px;font-weight:700;line-height:1.55;padding:4px 2px;background:#0000001f;border-radius:4px;color:#fff;margin-top:auto}
+.tier .buy{width:calc(100% + 12px);margin:6px -6px 0;padding:6px 0 4px;background:linear-gradient(#36b2ff,#1c86e6);font-weight:900;font-size:22px;display:flex;flex-direction:column;align-items:center}
+.tier .buy del{font-size:12px;opacity:.75;margin-left:6px}
+.tier .buy small{font-size:9px;font-weight:700;opacity:.9}
+.tier .buy:active{filter:brightness(1.1)}
+.cnote{grid-column:1/3;font-size:10.5px;font-weight:600;text-align:center;line-height:1.4;color:#16223b}
+.cstat{grid-column:1/3;background:#fff;color:#16223b;font-weight:700;font-size:12px;text-align:center;padding:6px;border-radius:3px;margin:0 -12px -12px}
+.tgtrow{grid-column:1/3;display:flex;gap:6px;justify-content:center;align-items:center;font-size:11px;font-weight:800;color:#16223b}
+.tgtrow button{height:26px;padding:0 10px;border-radius:13px;background:#5f7199;color:#fff;font-weight:800;font-size:11px}
+.tgtrow button.on{background:linear-gradient(#36b2ff,#1c86e6)}
+
+/* development */
+.devm{position:relative;width:860px;background:linear-gradient(#2a2f3a,#1a1e26);border:3px solid #b38a35;border-radius:6px;padding:16px 18px 18px 200px;min-height:230px}
+.devm.rare{background:linear-gradient(#a7b8d8,#8597bd);border-color:#dfe6f5}
+.devm.sp{background:linear-gradient(#3a2a52,#22173a);border-color:#a46be0}
+.devm .pc{position:absolute;left:30px;top:44px;width:128px;height:168px;margin:0;border-radius:16px 16px 30px 30px}
+.devm .pc .ov{width:40px;height:40px;font-size:20px;left:8px;top:8px}
+.devm .pc .av{width:80px;height:80px;top:18px;margin-left:-26px;font-size:24px}
+.devm .pc .nm{top:104px;height:24px;line-height:24px;font-size:14px}
+.devm .pc .ps{top:132px;font-size:12px;line-height:17px}
+.devm .pc .bar{display:none}
+.devm h2{text-align:center;font-size:32px;font-weight:900;letter-spacing:.02em;color:#ffcf7a;margin-bottom:10px}
+.devm.rare h2{color:#fff;text-shadow:0 2px 0 #3a4f78}
+.devm .x{position:absolute;right:-16px;top:-16px}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr) 140px;grid-template-rows:auto auto;gap:6px}
+.tile{background:#ffffff14;border-radius:4px;padding:6px 0 8px;text-align:center}
+.devm.rare .tile{background:#5f7199}
+.tile h5{font-size:10px;font-weight:900;letter-spacing:.03em;margin-bottom:6px}
+.tile .ci{margin:0 auto}
+.tile em{display:block;font-style:normal;font-size:10px;font-weight:900;color:var(--lime);height:12px;margin-top:2px}
+.devbox{grid-column:5;grid-row:1/3;background:#ffffff14;border-radius:4px;text-align:center;padding:6px 0}
+.devm.rare .devbox{background:#5f7199}
+.devbox h5{font-size:12px;font-weight:900;letter-spacing:.04em}
+.ring{--p:0%;width:100px;height:100px;border-radius:50%;margin:8px auto 4px;background:conic-gradient(var(--green) var(--p),#ffffff22 0);display:grid;place-items:center}
+.ring div{width:78px;height:78px;border-radius:50%;background:#1e2430;display:grid;place-items:center;font-weight:900;font-size:19px}
+.devm.rare .ring div{background:#5f7199}
+.ring.full{background:conic-gradient(var(--gold) 100%,#0000 0)}
+.devbox p{font-size:10px;font-weight:800}
+.ci{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:#1c2433;box-shadow:inset 0 0 0 4px var(--c,#888)}
+.ci.v90{--c:#22d3a0;color:#6ff5c8}.ci.v80{--c:#1fb36b;color:#5ee69a}.ci.v70{--c:#9bd13b;color:#c7f06c}.ci.v60{--c:#f0a73a;color:#ffc56a}.ci.v0{--c:#e8503a;color:#ff7a62}
+.ci.max{background:none;box-shadow:none;font-size:15px;color:#fff;position:relative}
+.ci.max::before{content:"★";position:absolute;inset:-14px;font-size:68px;line-height:76px;text-align:center;color:var(--gold);text-shadow:0 2px 0 #9a6c08;z-index:0}
+.ci.max span{position:relative;z-index:1;color:#3a2600}
+.mst b.v90{background:#16a37a}.mst b.v80{background:#1d8f52}.mst b.v70{background:#7aa82b}.mst b.v60{background:#d08a22}.mst b.v0{background:#c9402c}.mst b.max{background:#d9a531}
+
+/* generic box modal */
+.box{position:relative;background:var(--panel);border-radius:8px;padding:14px;box-shadow:0 10px 30px #000a;max-height:520px;display:flex;flex-direction:column;gap:10px}
+.box h2{font-size:22px;font-weight:900;text-shadow:0 2px 0 #3a4f78}
+.box .x{position:absolute;right:-14px;top:-14px}
+.box .note{font-size:11px;font-weight:600;color:#eef3ff;line-height:1.45}
+.box .scroll{overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
+.pair{display:flex;align-items:center;justify-content:center;gap:16px}
+.pair>b{font-size:18px;font-weight:900}
+.opt{width:150px;height:150px;border-radius:8px;background:linear-gradient(#4b6597,#364f7f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 -4px 0 #22365c;font-weight:900}
+.opt>b{font-size:22px}
+.opt small{font-size:11px;font-weight:700;opacity:.9}
+.opt:active{transform:scale(.97)}
+.cnt2{text-align:center;font-size:13px;font-weight:900}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chip{height:56px;border-radius:7px;background:linear-gradient(#4b6597,#364f7f);font-weight:900;font-size:14px;box-shadow:inset 0 -3px 0 #22365c;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.chip small{font-size:10px;font-weight:700;opacity:.85}
+.chip.on{background:linear-gradient(#41d97f,#1ea95a);box-shadow:inset 0 -3px 0 #137a3f}
+.plist{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:118px;justify-items:center;padding-top:6px}
+.plist .pc{position:relative;margin:0}
+.rrow{display:flex;align-items:center;gap:14px;background:#ffffff1a;border-radius:6px;padding:8px 10px}
+.rrow .pc{position:relative;margin:0;flex:none}
+.rstats{flex:1;display:flex;flex-direction:column;gap:5px}
+.rl{display:grid;grid-template-columns:110px 1fr 44px 52px;align-items:center;gap:8px;font-size:12px;font-weight:800}
+.tr{height:10px;background:#1b2740;border-radius:5px;overflow:hidden}
+.tr i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--lime))}
+.gg{color:var(--lime)}
+.bonus{background:linear-gradient(90deg,#ffd23f,#ff9f1a);color:#2a1800;font-weight:900;text-align:center;border-radius:6px;padding:6px;font-size:13px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;height:34px;border-radius:6px;background:linear-gradient(#4b6597,#364f7f);font-weight:900;font-size:12px;box-shadow:inset 0 -3px 0 #22365c}
+.seg button.on{background:linear-gradient(#36b2ff,#1c86e6);box-shadow:inset 0 -3px 0 #135fae}
+
+/* manual */
+.mrow{display:grid;grid-template-columns:120px 30px 1fr 30px 120px 50px;align-items:center;gap:8px;padding:2px 0;border-bottom:1px solid #ffffff22}
+.sl b{display:block;font-size:12px;font-weight:900}
+.sl small{font-size:9.5px;font-weight:600;opacity:.85}
+.pm{width:30px;height:30px;border-radius:6px;background:linear-gradient(#4b6597,#364f7f);font-weight:900;font-size:18px;box-shadow:inset 0 -2px 0 #22365c}
+.pm.pl{background:linear-gradient(#41d97f,#1ea95a)}
+.rg{width:100%;accent-color:var(--lime);height:26px}
+.val{font-size:12px;font-weight:800;text-align:right}
+.val em{font-style:normal;color:var(--lime);margin-left:4px}
+.eat{font-size:11px;font-weight:900;text-align:right;color:#ffe08a}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kv div{background:#5f7199;border-radius:6px;padding:6px;text-align:center}
+.kv small{display:block;font-size:9px;font-weight:800;opacity:.85;letter-spacing:.04em}
+.kv b{font-size:15px;font-weight:900}
+.prog{height:12px;background:#1b2740;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--lime));transition:width .2s}
+.btns{display:flex;gap:8px}
+.btns button{flex:1}
+
+/* forms & tables */
+.form{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.form label{display:flex;flex-direction:column;gap:3px;font-size:10px;font-weight:800}
+.form input,.form select{height:30px;border-radius:5px;border:0;padding:0 6px;font-weight:700;color:#16223b;background:#fff}
+.form .w2{grid-column:span 2}
+.rules p,.rules li{font-size:11.5px;font-weight:600;line-height:1.5;color:#eef3ff}
+.rules ul{padding-left:18px}
+.rules h3{font-size:13px;font-weight:900;margin:8px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:11px;margin-top:4px}
+th,td{border:1px solid #ffffff33;padding:4px 5px;text-align:center;font-weight:700}
+td:first-child{text-align:left}
+.log{font-size:11px;font-weight:700;display:flex;flex-direction:column;gap:3px}
+.log li{display:flex;justify-content:space-between;gap:10px;background:#ffffff14;border-radius:4px;padding:4px 8px;list-style:none}
+
+.toast{position:absolute;left:50%;top:56px;transform:translateX(-50%);background:#0d1a33f0;border:2px solid var(--lime);color:#fff;font-weight:800;font-size:13px;padding:8px 16px;border-radius:8px;z-index:40;pointer-events:none;max-width:640px;text-align:center}
+#rot{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0d1a33;border-top:2px solid var(--blue);color:#fff;font-weight:800;font-size:14px;padding:12px 14px;display:none;align-items:center;gap:12px}
+#rot span{flex:1}
+#rot button{background:var(--blue);border-radius:6px;padding:8px 12px;font-weight:900}
+@media (orientation:portrait){#rot{display:flex}#rot.gone{display:none}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="title">DLS27 <span>SIMULYATOR</span></div>
-  <div class="pills">
-    <label class="disc">Chegirma <select id="disc" aria-label="Fasilitet chegirmasi"></select></label>
-    <div class="gem" title="Sarflangan gem"><i></i><span id="gems">0</span></div>
-  </div>
-</header>
-<nav class="vnav" id="vnav"><button data-v="coach" class="on">⚽ Murabbiylar</button><button data-v="manual">🎚 Qo‘lda</button><button data-v="rules">📖 Qoidalar</button></nav>
-<div id="nojs" style="background:#ffd23f;color:#1a1400;font-weight:800;padding:12px 16px;text-align:center">Bu oynada JavaScript ishlamayapti, shuning uchun o‘yinchilar chiqmaydi. Faylni Safari yoki Chrome brauzerida oching.</div>
-<main>
-  <div class="grid act" data-view="coach">
-    <aside class="panel">
-      <div class="card" id="card"><div class="o" id="c-ovr">0</div><div class="up hide" id="c-up"></div><div class="sil"></div><div class="nm" id="c-nm"></div><div class="pos" id="c-pos"></div></div>
-      <div class="meta"><div>Karta<b><span class="badge" id="m-type"></span></b></div><div>Hozir<b id="m-now"></b></div><div>Maksimal<b id="m-max"></b></div></div>
-      <div class="search"><input id="q" type="search" placeholder="🔍 O‘yinchi qidirish… (418 ta)" autocomplete="off" aria-label="O‘yinchi qidirish"></div>
-      <div class="filters"><select id="fpos" aria-label="Pozitsiya"></select><select id="ftype" aria-label="Karta turi"></select></div>
-      <div class="res" id="res"></div>
-      <p class="note" id="d26"></p>
-      <details class="box" id="addbox"><summary style="font-size:15px">＋ O‘z o‘yinchingizni qo‘shish</summary>
-        <div class="af">
-          <label style="grid-column:1/-1">Ism<input id="a-name" maxlength="40" placeholder="Masalan: Pacho (mening)"></label>
-          <label>Pozitsiya<select id="a-pos"></select></label>
-          <label>Karta<select id="a-type"><option>Legendary</option><option>Rare</option><option value="Maxsus">Maxsus karta</option></select></label>
-          <label>Hozirgi OVR<input id="a-ovr" type="number" min="1" max="110" inputmode="numeric"></label>
-          <label>Maksimal OVR<input id="a-max" type="number" min="1" max="110" inputmode="numeric"></label>
-          <div id="a-stats" style="display:contents"></div>
-        </div>
-        <p class="note">Statlarni o‘yindagidek kasri bilan yozing (masalan 84.9). Bo‘sh qoldirsangiz, hozirgi tanlangan o‘yinchiniki olinadi.</p>
-        <div class="row"><button class="btn go" id="a-save">✓ Bazaga qo‘shish</button><button class="btn" id="a-fill">Hozirgi o‘yinchidan to‘ldirish</button></div>
-        <p class="note" id="a-msg"></p>
-      </details>
-    </aside>
+<div id="nojs" style="position:fixed;inset:0;z-index:99;background:#ffd23f;color:#1a1400;font:800 16px system-ui;padding:20px;text-align:center;display:flex;align-items:center;justify-content:center">Bu oynada JavaScript ishlamayapti, shuning uchun o‘yinchilar chiqmaydi. Faylni Safari yoki Chrome brauzerida oching.</div>
+<div id="wrap"><div id="stage">
+  <header class="top">
+    <button class="ib" id="b-info" aria-label="Qoidalar va tarix">ℹ</button>
+    <button class="ib" id="b-undo" aria-label="Oxirgi qadamni bekor qilish">↶</button>
+    <button class="ib" id="b-reset" aria-label="Hammasini boshidan">⟲</button>
+    <div class="brand">DLS27 <small>KUCHAYTIRISH SIMULYATORI</small></div>
+    <div class="pill gem"><i>💎</i><span id="gems">0</span><small>sarflangan<br>gem</small></div>
+    <label class="pill disc">Chegirma <select id="disc" aria-label="Murabbiy chegirmasi"></select></label>
+    <div class="pill tgt" id="tgtpill"></div>
+    <div class="sp"></div>
+    <div class="mgr">MENING JAMOAM<span id="teamovr"></span></div>
+  </header>
 
-    <section class="panel">
-      <div class="pname" id="pname"></div>
-      <div class="ptags" id="ptags"></div>
-      <div class="sg" id="sg"></div>
-
-      <div class="coachrow">
-        <div class="tabs" role="tablist">
-          <button class="tab on" data-cat="fit">❤ FITNES</button>
-          <button class="tab" data-cat="tec">▲ TEXNIK</button>
-          <button class="tab" data-cat="gk">✋ DARVOZABON</button>
-          <button class="tab" data-cat="spe">★ MAXSUS</button>
-        </div>
-        <div>
-          <div class="mode hide" id="smode"><button data-mode="game" class="on">O‘yindagidek (2 tadan biri)</button><button data-mode="free">Erkin tanlash</button></div>
-          <div class="ccs" id="ccs"></div>
-          <div id="pick"></div>
-          <div id="toast"></div>
-          <div class="row"><button class="btn" id="undo">↶ Oxirgisini bekor qilish</button><button class="btn" id="reset">↺ Boshidan</button></div>
-          <ul class="log" id="log"></ul>
-        </div>
-      </div>
-    </section>
+  <div class="pitchbox">
+    <div class="turf"><i></i><u></u></div>
+    <div class="arrow" style="left:330px;top:200px"></div><div class="arrow" style="left:672px;top:200px"></div>
+    <div class="slots" id="slots"></div>
   </div>
 
-  <section class="panel" data-view="manual">
-    <h2>QO‘LDA <span>KUCHAYTIRISH</span></h2>
-    <p class="sub">Har bir statni − / + yoki slayder bilan oshiring. Bar 100% bo‘lganda OVR +10 bo‘ladi, har 10% = +1.</p>
-    <div class="mgrid">
-      <div>
-        <div class="card" id="card2"><div class="o" id="c2-ovr">0</div><div class="up hide" id="c2-up"></div><div class="sil"></div><div class="nm" id="c2-nm"></div><div class="pos" id="c2-pos"></div></div>
-        <div class="kv">
-          <div>OVR<b id="k-ovr"></b></div>
-          <div class="g">O‘SISH<b id="k-gain"></b></div>
-          <div>Ishlatildi<b id="k-used"></b></div>
-          <div class="c">Sig‘im qoldi<b id="k-left"></b></div>
-        </div>
-      </div>
-      <div>
-        <div id="mrows"></div>
-        <div class="prog">
-          <div class="tt"><span>KUCHAYTIRISH JARAYONI</span><span id="p-txt" style="color:var(--lime)"></span></div>
-          <div class="bar"><i id="p-bar"></i><s style="left:10%"></s><s style="left:20%"></s><s style="left:30%"></s><s style="left:40%"></s><s style="left:50%"></s><s style="left:60%"></s><s style="left:70%"></s><s style="left:80%"></s><s style="left:90%"></s></div>
-          <div class="marks"><span>0%</span><span>+1</span><span>+2</span><span>+3</span><span>+4</span><span>+5</span><span>+6</span><span>+7</span><span>+8</span><span>+9</span><span>+10</span></div>
-          <div class="row"><button class="btn" id="m-clear">↺ Tozalash</button><button class="btn" id="m-max">⇧ Qolganini to‘ldirish</button><button class="btn go" id="m-apply">✓ Kartaga qo‘llash</button></div>
-        </div>
+  <nav class="lm" id="lm">
+    <button class="mb" id="b-form"><span class="g">▦</span><span id="fname">4-3-3</span></button>
+    <button class="mb" id="b-res"><span class="g">👥</span><span>ZAXIRA<small id="rescount"></small></span></button>
+    <button class="mb" id="b-add"><span class="g">＋</span><span>O‘Z O‘YINCHIM<small>bazaga qo‘shish</small></span></button>
+    <div class="coachbox">
+      <h3><span style="font-size:20px">🏋</span><span>MURABBIYLAR<small>O‘yinchilarni kuchaytirish</small></span></h3>
+      <div class="cgrid">
+        <button class="cbt" data-oc="fit"><span class="hex">❤</span>FITNES</button>
+        <button class="cbt" data-oc="tec"><span class="hex">▲</span>TEXNIK</button>
+        <button class="cbt" data-oc="gk"><span class="hex">✋</span>DARVOZABON</button>
+        <button class="cbt" data-oc="spe"><span class="hex">★</span>MAXSUS</button>
       </div>
     </div>
-  </section>
+  </nav>
 
-  <section class="panel" data-view="rules">
-    <details open>
-      <summary>Qoidalar va stat vaznlari</summary>
-      <table>
-        <tr><th>Murabbiy</th><th>Common</th><th>Rare</th><th>Legendary</th></tr>
-        <tr><td>Fitnes (SPE ACC STA STR)</td><td>1 stat +1</td><td>2 stat +2</td><td>3 stat +3</td></tr>
-        <tr><td>Texnik (CON PAS SHO TAC)</td><td>1 stat +1</td><td>2 stat +2</td><td>3 stat +3</td></tr>
-        <tr><td>Darvozabon (GKR GKH)</td><td>1 stat +1</td><td>1 stat +2</td><td>2 stat +3</td></tr>
-        <tr><td>Maxsus (istalgan stat)</td><td>2 tanlov +1</td><td>3 tanlov +2</td><td>4 tanlov +3</td></tr>
-        <tr><td>Bonus ehtimoli (o‘sish ×1,5)</td><td>5%</td><td>10%</td><td>20%</td></tr>
-        <tr><td>Narx, gem (chegirmasiz)</td><td>25 / 15 / 90</td><td>75 / 40 / 240</td><td>225 / 150 / 400</td></tr>
-      </table>
-      <p class="note">Narx tartibi: Fitnes va Texnik / Darvozabon / Maxsus. Chegirmada narx pastga yaxlitlanadi (30%: 17, 52, 157).</p>
-      <ul class="note" style="padding-left:18px">
-        <li>Oddiy murabbiy o‘yinda tarkibdagi tasodifiy asosiy o‘yinchilarni (1 / 2 / 3 ta) mashq qildiradi. Simulyator tanlangan o‘yinchiga tushdi deb hisoblaydi. Statlar tasodifiy tanlanadi.</li>
-        <li>Maxsus murabbiy o‘yinda: har qadamda ikkita tasodifiy statdan bittasini tanlaysiz (masalan CON yoki ACC), 2 / 3 / 4 marta. O‘sish hamma tanlov tugagandan keyin beriladi. “Erkin tanlash” rejimida statlarni o‘zingiz belgilaysiz.</li>
-        <li>Stat 100 ga yoki OVR +10 ga yetsa, o‘sish kamroq beriladi va qolgani shu murabbiy bergan statlarga teng bo‘linadi. Oxirgi murabbiy barni aynan 100% gacha to‘ldiradi.</li>
-        <li>Darvozabon: GKR va GKH bo‘yicha jami 22 ball = +10 OVR.</li>
-      </ul>
-      <h3 style="margin-top:10px">Pozitsiyaga mos vaznlar (1 ball = bardan necha %)</h3>
-      <div id="wtable"></div>
-      <p class="note">Hujum vaznlari Mbappé (CF/LW) va Olise (RW), himoya vaznlari Pacho (CB) bo‘yicha o‘lchangan. Yarim himoya uchun hali alohida o‘lchov yo‘q, shuning uchun uchala o‘yinchiga birdaniga mos keladigan umumiy vazn ishlatiladi. Kane (CF) o‘yinda: SPE+1 va TAC+1 = +2,6%.</p>
-    </details>
-  </section>
-  <p class="foot">Mustaqil muxlis simulyatori · o‘yin rasmlari va logolarisiz</p>
-</main>
+  <aside class="subs">
+    <h2>ZAXIRADAGILAR</h2>
+    <div class="subgrid" id="subgrid"></div>
+    <div class="cnt" id="subcnt">8/8</div>
+  </aside>
+
+  <aside class="side hide" id="side"></aside>
+  <aside class="res hide" id="res">
+    <h2>ZAXIRA VA BAZA<button class="x" data-close="res" aria-label="Yopish">✕</button></h2>
+    <div class="rbar"><select id="rsort" aria-label="Saralash"><option value="ovr">REYTING ▾</option><option value="max">MAKS ▾</option><option value="name">ISM</option></select><select id="rtype" aria-label="Karta turi"><option value="">Barcha</option><option value="N">Oddiy</option><option value="S">Maxsus</option><option value="C">Meniki</option></select><input id="rq" placeholder="QIDIRISH" aria-label="Qidirish"></div>
+    <div class="rnote" id="rnote"></div>
+    <div class="rlist" id="rlist"></div>
+    <div class="rf" id="rf"><button data-rf="GK">GK</button><button data-rf="DEF">DF</button><button data-rf="MID">MF</button><button data-rf="ATT">FW</button><button data-rf="" class="on">★</button></div>
+  </aside>
+
+  <div id="modal"></div>
+  <div class="toast hide" id="toast"></div>
+</div></div>
+<div id="rot"><span>📱 Telefonni gorizontal holatga burang, o‘yindagidek to‘liq ko‘rinadi.</span><button onclick="this.parentNode.classList.add('gone')">Yopish</button></div>
 <script>
 {
 const DB=[[27509,"Nico Williams","LW/LM",96,96,"Dynamic Stars",1000,1000,1000,810,1000,1000,1000,460,0,0,1],[27512,"Rodrigo de Paul","CM/RM",93,93,"Dynamic Stars",870,840,1000,810,940,980,790,890,0,0,1],[27510,"Bradley Barcola","LW/RW",91,91,"Dynamic Stars",990,1000,900,730,950,910,950,370,0,0,0],[27508,"Eberechi Eze","AM/LW",90,90,"Dynamic Stars",890,940,890,730,950,940,880,610,0,0,0],[27523,"Alexander Sørloth","CF",88,88,"Dynamic Stars",870,820,870,960,890,810,960,330,0,0,0],[25842,"Cristiano Ronaldo","LW/CF",88,98,"Champions",890,890,860,850,920,870,970,410,215,182,1],[25841,"Lionel Messi","CF/RW",88,98,"Champions",909,939,819,649,970,909,970,419,186,152,1],[27517,"Manuel Akanji","CB/RB",88,88,"Dynamic Stars",900,830,830,900,820,870,510,940,0,0,0],[27529,"Yassine Bounou","GK",88,88,"Dynamic Stars",670,640,0,640,640,640,0,490,860,840,0],[27516,"Amadou Onana","DM/CM",87,87,"Dynamic Stars",900,750,860,890,830,850,630,860,0,0,0],[27841,"Cristiano Ronaldo","CF/LW",87,97,"World Cup Heroes",869,819,839,856,908,838,956,419,164,153,0],[29289,"Erling Haaland","CF",87,97,"Team of 2026",935,835,822,960,830,800,965,422,196,183,0],[27199,"Harry Kane","CF",87,97,"Team of 2025",780,750,870,920,900,900,969,530,169,190,0],[29288,"Harry Kane","CF",87,97,"Team of 2026",790,740,880,930,900,930,970,510,169,190,0],[27137,"Kylian Mbappé","CF/LW",87,97,"Team of 2025",950,950,850,750,910,810,950,320,169,130,0],[27845,"Lamine Yamal","RW/LW",87,97,"World Cup Champions",880,939,853,660,969,910,890,411,129,125,1],[29287,"Lamine Yamal","RW/LW",87,97,"Team of 2026",900,940,850,680,956,926,912,410,129,125,0],[27848,"Lionel Messi","SS/RW/AM",87,97,"World Cup Heroes",819,919,809,688,959,939,938,456,143,122,1],[29283,"Michael Olise","RW/AM",87,97,"Team of 2026",860,900,850,670,940,930,910,560,122,189,0],[27136,"Ousmane Dembélé","RW/CF",87,97,"Team of 2025",910,942,821,640,939,920,920,460,140,142,0],[27843,"Rodri","DM/CM",87,97,"World Cup Champions",750,700,880,890,920,920,730,900,128,150,0],[27520,"Álvaro Fidalgo","CM/AM",87,87,"Dynamic Stars",850,890,910,710,890,890,760,770,0,0,0],[27129,"Achraf Hakimi","RB/RM",86,96,"Team of 2025",930,880,900,700,820,870,750,810,123,140,0],[29081,"Andriy Shevchenko","CF/LW",86,96,"Classic",879,878,868,849,868,789,948,365,172,133,0],[29285,"B. Fernandes","AM/CM",86,96,"Team of 2026",792,810,940,710,880,960,850,750,146,148,0],[29279,"David Raya","GK",86,96,"Team of 2026",703,705,621,650,640,702,279,570,832,835,0],[27849,"Emiliano Martínez","GK",86,96,"World Cup Champions",614,574,597,720,638,637,328,465,842,835,0],[17196,"Erling Haaland","CF",86,96,"",919,781,809,939,818,799,957,415,196,183,0],[26842,"Fabio Cannavaro","CB",86,96,"Classic",819,829,889,899,809,809,539,959,270,270,0],[27128,"Gianluigi Donnarumma","GK",86,96,"Team of 2025",611,570,600,700,630,670,321,420,850,830,1],[27840,"Kevin De Bruyne","AM/CM",86,96,"World Cup Heroes",802,776,864,731,887,955,851,730,130,133,0],[29286,"Khvicha Kvaratskhelia","LW/RW",86,96,"Team of 2026",870,900,820,730,940,860,860,520,205,241,0],[14756,"Kylian Mbappé","CF/LW",86,96,"",949,949,839,750,910,830,950,280,169,130,0],[27138,"Lamine Yamal","RW/LW",86,96,"Team of 2025",870,930,849,660,961,910,860,405,129,125,1],[21929,"Lamine Yamal","RW/LW",86,96,"",859,939,829,659,949,911,899,402,129,125,0],[24596,"Lothar Matthäus","DM/AM",86,96,"Classic",820,830,911,820,810,830,820,850,161,166,0],[27201,"Lothar Matthäus","AM/DM",86,96,"Classic",810,810,910,810,820,840,850,840,162,165,1],[25837,"Luka Modrić","CM/AM",86,96,"Champions",759,839,859,669,929,959,779,769,143,227,0],[29050,"Luís Figo","RW/AM",86,96,"Classic",860,900,840,740,930,910,850,400,161,153,0],[27511,"Matheus Cunha","SS/CF/AM",86,86,"Dynamic Stars",880,900,870,750,910,840,890,440,0,0,0],[27200,"Mohamed Salah","RW/RM",86,96,"Team of 2025",870,900,860,730,930,910,930,390,140,150,1],[27846,"Paul Pogba","CM/DM",86,96,"World Cup Champions",773,710,850,894,892,923,822,710,168,151,0],[29273,"Pavel Nedvěd","AM/LM",86,96,"Classic",840,850,910,750,900,890,840,570,208,216,0],[27133,"Pedri","CM/AM",86,96,"Team of 2025",750,860,870,710,931,935,771,791,203,170,0],[29402,"Raphinha","CF/LW/AM",86,96,"Kickoff Stars 2027",870,890,901,710,880,890,930,540,140,146,0],[15226,"Raphinha","CF/LW/AM",86,96,"",870,890,900,710,880,890,930,540,140,146,0],[27525,"Richard Ríos","DM/CM",86,86,"Dynamic Stars",820,820,920,790,890,850,640,810,0,0,0],[27094,"Rivaldo","LW/AM",86,96,"Classic",860,840,840,820,920,880,900,420,270,270,1],[29284,"Rodri","DM/CM",86,96,"Team of 2026",730,690,850,890,910,920,700,910,128,150,0],[27518,"Weston McKennie","CM/AM/RM",86,86,"Dynamic Stars",840,770,880,820,830,840,730,850,0,0,0],[15932,"Achraf Hakimi","RB/RM",85,95,"",940,850,900,680,800,850,760,800,123,140,0],[29403,"B. Fernandes","AM/CM",85,95,"Kickoff Stars 2027",769,789,929,699,859,949,839,739,146,148,0],[12434,"Bruno Fernandes","AM/CM",85,95,"",769,789,930,699,859,949,839,739,146,148,0],[16412,"David Raya","GK",85,95,"",675,672,621,633,621,671,279,543,814,829,0],[26837,"David Trezeguet","CF",85,95,"Classic",869,829,839,909,859,749,939,339,271,270,0],[28324,"David de Gea","GK",85,95,"Cult Heroes",621,602,610,568,573,607,275,436,850,800,1],[29280,"Dayot Upamecano","CB",85,95,"Team of 2026",870,800,800,880,810,810,580,930,128,120,0],[16332,"Declan Rice","DM/CM",85,95,"",790,720,910,820,830,880,730,880,167,136,0],[25100,"Dennis Bergkamp","SS/CF",85,95,"Classic",800,800,830,830,921,840,850,519,219,157,0],[27202,"Dennis Bergkamp","CF/SS",85,95,"Classic",810,810,830,830,920,830,900,460,219,157,1],[27838,"Enzo Fernández","DM/CM/AM",85,95,"World Cup Champions",749,779,876,699,909,930,779,779,173,158,0],[16636,"Federico Valverde","CM/RB/DM",85,95,"",870,770,900,750,810,820,800,820,154,148,0],[24595,"Gabriel Batistuta","CF",85,95,"Classic",848,821,858,900,857,790,925,439,150,195,0],[27204,"Gabriel Batistuta","CF",85,95,"Classic",830,820,830,900,879,785,933,410,151,196,0],[27131,"Gabriel Magalhães","CB",85,95,"Team of 2025",822,723,830,959,781,810,629,949,161,151,0],[16347,"Gabriel Magalhães","CB",85,95,"",819,729,829,939,779,789,619,959,161,151,0],[25099,"Giorgio Chiellini","CB/LB",85,95,"Classic",829,759,829,930,800,804,579,920,250,208,0],[29272,"Graeme Souness","CM/DM",85,95,"Classic",760,760,900,830,820,870,800,880,180,216,0],[25839,"James Rodríguez","AM/RW",85,95,"World Cup Heroes",800,860,820,728,921,890,900,500,269,254,0],[27519,"Jonathan David","CF/SS",85,85,"Dynamic Stars",930,910,860,800,840,800,880,310,0,0,0],[27513,"João Félix","SS/AM/LW",85,85,"Dynamic Stars",830,910,810,660,910,850,870,470,0,0,0],[17799,"Jude Bellingham","AM/CM/LM",85,95,"",760,780,900,770,900,870,820,760,135,130,0],[27837,"Keylor Navas","GK",85,95,"World Cup Heroes",677,676,586,548,620,603,317,500,841,810,0],[19927,"Khvicha Kvaratskhelia","LW/RW",85,95,"",840,870,790,720,920,850,850,520,205,241,0],[26836,"Marcel Desailly","CB/DM",85,95,"Classic",819,750,869,949,801,800,530,920,270,270,0],[29281,"Marquinhos","CB/RB",85,95,"Team of 2026",805,798,812,877,810,839,578,941,138,135,0],[26838,"Michael Essien","DM/CM",85,95,"Classic",770,780,910,820,810,830,762,860,270,270,1],[27132,"Nuno Mendes","LB/RB",85,95,"Team of 2025",940,920,850,700,820,810,630,840,200,152,0],[28243,"Omar Alderete","CB",85,85,"Dynamic Stars",820,760,840,910,780,800,540,940,0,0,0],[27531,"Omar Marmoush","LW/CF/SS",85,85,"Dynamic Stars",940,930,790,690,880,860,890,300,0,0,0],[15403,"Ousmane Dembélé","CF/RW",85,95,"",869,939,729,629,935,917,904,459,140,142,0],[27844,"Pau Cubarsí","CB",85,95,"World Cup Champions",830,770,831,899,840,840,470,940,190,180,0],[24598,"Paul Gascoigne","AM/CM",85,95,"Classic",840,840,830,740,920,850,850,530,147,151,0],[28333,"Paulo Dybala","SS/RW",85,95,"Cult Heroes",812,909,808,629,929,909,909,499,141,157,1],[17763,"Pedri","CM/AM",85,95,"",739,860,860,696,902,922,740,761,203,171,0],[28331,"Pierre-Emerick Aubameyang","CF/RW",85,95,"Cult Heroes",930,920,811,770,855,790,940,341,121,127,1],[27191,"Raphinha","LW/AM",85,95,"Kickoff Stars 2026",860,870,860,710,890,890,900,500,140,146,0],[26843,"Rivaldo","AM/SS",85,95,"Classic",830,820,790,830,910,870,870,490,270,270,0],[16327,"Rodri","DM/CM",85,95,"",700,640,840,880,890,910,720,890,128,150,0],[27134,"Vitinha","CM/DM",85,95,"Team of 2025",790,870,870,590,920,920,790,810,170,183,0],[18183,"Vitinha","CM/DM",85,95,"",751,865,860,599,915,932,795,800,169,183,0],[29282,"Willian Pacho","CB",85,95,"Team of 2026",850,806,820,903,796,800,513,943,200,142,0],[25845,"Ángel Di María","AM/RW",85,95,"Champions",879,899,809,639,899,931,820,559,154,124,0],[25844,"Alexis Sánchez","CF/LW/RW",84,94,"Champions",860,880,830,700,903,830,870,449,199,149,0],[27096,"Andy Cole","CF",84,94,"Classic",889,889,859,800,839,790,929,309,270,270,0],[25977,"Arturo Vidal","CM/DM",84,94,"Champions",770,770,900,780,820,830,800,850,124,157,0],[27847,"Benjamin Pavard","RB/CB",84,94,"World Cup Champions",819,779,839,811,789,809,709,859,165,162,0],[25992,"Chris Wood","CF",84,94,"Stars 2025",770,700,869,949,859,769,929,519,181,204,0],[28325,"David Luiz","CB/DM",84,94,"Cult Heroes",789,749,829,859,800,800,670,899,152,135,1],[27675,"Dimitar Berbatov","CF",84,94,"Classic",799,789,760,850,919,859,929,399,250,255,1],[29275,"Dimitar Berbatov","CF",84,94,"Classic",810,800,780,830,900,840,910,389,227,184,0],[17272,"Dominik Szoboszlai","CM/AM/RB",84,94,"",820,780,880,720,830,880,810,770,126,124,0],[27515,"Donyell Malen","CF/RW",84,84,"Dynamic Stars",880,930,790,740,860,800,860,360,0,0,0],[27832,"Elliot Anderson","DM/CM",84,94,"Stars 2026",760,770,900,770,870,900,700,820,152,130,0],[25090,"Emmanuel Petit","DM/CM",84,94,"Classic",800,770,900,840,810,830,700,840,206,210,0],[27203,"Emmanuel Petit","DM/CM",84,94,"Classic",790,770,900,840,810,820,720,850,206,210,1],[27539,"Evan Ndicka","CB",84,84,"Dynamic Stars",830,760,820,900,780,800,520,920,0,0,0],[28327,"Francisco Alarcón","AM/CM",84,94,"Cult Heroes",812,873,796,659,930,889,810,538,236,158,0],[25094,"Gianfranco Zola","CF",84,94,"Classic",859,908,842,665,917,841,840,502,149,167,0],[14078,"Gianluigi Donnarumma","GK",84,94,"",578,556,600,680,621,665,330,410,824,799,0],[27482,"Giorgian de Arrascaeta","AM/LW",84,94,"Stars 2026",790,870,840,660,900,900,900,560,234,171,0],[25089,"Graeme Souness","CM/DM",84,94,"Classic",760,750,910,840,800,830,750,900,180,216,0],[28332,"Hakim Ziyech","RW/AM",84,94,"Cult Heroes",839,859,849,619,879,909,839,589,125,141,1],[27095,"Hernán Crespo","CF",84,94,"Classic",859,840,840,869,840,750,930,370,270,271,0],[27483,"Igor Thiago","CF",84,94,"Stars 2026",824,775,835,939,846,751,939,376,157,166,0],[27850,"Ivan Perišić","LW/RW/LM",84,94,"World Cup Heroes",840,800,870,780,870,850,850,560,169,182,0],[27524,"Josip Stanišić","RB/CB",84,84,"Dynamic Stars",860,810,810,830,800,790,550,860,0,0,0],[21494,"João Neves","CM/DM",84,94,"",700,780,890,780,860,870,740,840,143,162,0],[27842,"Joško Gvardiol","CB/LB",84,94,"World Cup Heroes",837,761,822,830,780,806,680,919,209,181,0],[27828,"Julian Ryerson","RB/LB",84,94,"Stars 2026",834,839,881,741,808,912,640,811,194,226,0],[27127,"Julián Alvarez","CF/SS",84,94,"Kickoff Stars 2026",839,859,839,719,869,829,889,529,121,144,0],[19159,"Julián Alvarez","CF/SS",84,94,"",839,849,819,699,874,847,875,561,121,144,0],[27521,"Konrad Laimer","RB/LB/CM",84,84,"Dynamic Stars",890,830,850,690,780,840,670,830,0,0,0],[27839,"Kyle Walker","RB/CB",84,94,"World Cup Heroes",940,940,870,780,780,780,450,870,350,340,0],[25847,"Lionel Messi","RW/SS",84,94,"Champions",910,940,770,600,940,870,890,350,230,177,1],[28328,"Lorenzo Insigne","LW/RW",84,94,"Cult Heroes",909,949,839,549,909,869,879,409,145,140,0],[29269,"Lothar Matthäus","CB/DM/AM",84,94,"Classic",739,739,809,840,820,830,709,930,208,141,0],[27093,"Marcel Desailly","DM/CB",84,94,"Classic",800,750,890,920,800,800,520,900,270,270,0],[27827,"Mile Svilar","GK",84,94,"Stars 2026",676,653,523,647,642,656,357,452,830,790,0],[27514,"Nick Woltemade","CF/SS",84,84,"Dynamic Stars",840,770,820,890,860,800,890,370,0,0,0],[28334,"Nicolás Otamendi","CB",84,94,"Cult Heroes",759,739,839,899,809,809,589,939,155,155,1],[17811,"Nuno Mendes","LB/RB",84,94,"",940,880,810,690,820,810,640,830,200,153,0],[26839,"Robert Pires","LM/RM",84,94,"Classic",840,860,830,770,890,870,800,500,270,270,0],[25987,"Scott McTominay","CM/DM",84,94,"Stars 2025",790,680,910,870,810,800,849,808,134,146,0],[7458,"Thibaut Courtois","GK",84,94,"",551,540,680,710,630,640,290,490,814,820,0],[16320,"Vinícius Júnior","LW/CF",84,94,"",928,959,828,629,919,869,839,268,128,139,0],[7307,"Virgil van Dijk","CB",84,94,"",800,673,829,959,799,810,596,925,127,138,0],[17387,"William Saliba","CB",84,94,"",839,759,789,869,809,829,499,939,178,151,0],[21336,"Willian Pacho","CB",84,94,"",849,767,809,889,789,789,509,939,200,142,0],[25989,"Álex Baena","LM/AM",84,94,"Stars 2025",820,835,859,699,861,929,819,649,129,120,0],[15229,"Alejandro Grimaldo","LB/LWB/LM",83,93,"",800,805,861,619,839,912,794,769,142,149,0],[14939,"Alisson Becker","GK",83,93,"",560,545,582,671,660,658,380,490,809,792,0],[28329,"Ander Herrera","CM/DM",83,93,"Cult Heroes",740,750,910,730,860,860,730,820,161,155,1],[25988,"Andrey Santos","CM/DM",83,93,"Stars 2025",750,750,870,800,810,810,790,830,186,184,0],[25091,"Andy Cole","CF",83,93,"Classic",850,850,830,800,839,769,899,400,249,225,0],[28244,"Anthony Elanga","RW/LW",83,83,"Dynamic Stars",940,950,790,710,830,800,780,330,0,0,0],[25985,"Antonee Robinson","LB/RB",83,93,"Stars 2025",880,850,930,800,800,840,460,820,170,139,0],[17566,"Bruno Guimarães","CM/DM",83,93,"",719,719,889,756,839,859,769,833,134,136,0],[17588,"Bukayo Saka","RW/RM",83,93,"",780,840,810,690,892,851,843,570,167,130,0],[26840,"Carlos Valderrama","AM/CM",83,93,"Classic",709,839,820,769,869,859,760,679,270,270,0],[27834,"Christos Tzolis","LM/LW",83,93,"Stars 2026",840,840,870,720,880,890,890,390,184,129,0],[28326,"Daley Blind","CB/LB",83,93,"Cult Heroes",759,729,839,819,819,829,670,879,130,126,0],[25983,"Dani Vivian","CB/RB",83,93,"Stars 2025",829,759,819,861,772,819,549,909,139,122,0],[25096,"Davor Šuker","CF",83,93,"Classic",829,829,839,789,859,769,899,446,138,197,0],[25984,"Dean Huijsen","CB",83,93,"Stars 2025",829,779,799,869,770,791,532,900,147,121,0],[25092,"Dennis Bergkamp","SS/CF",83,93,"Classic",759,749,809,819,909,829,819,499,175,140,0],[20770,"Désiré Doué","RW/LW",83,93,"",820,850,820,710,910,840,810,520,183,120,0],[14961,"Fabián Ruiz","CM/AM",83,93,"",739,729,809,719,869,889,779,779,125,160,0],[19913,"Florian Wirtz","AM/LW",83,93,"",809,859,909,599,889,899,809,552,205,236,0],[25095,"Hernán Crespo","CF",83,93,"Classic",850,830,829,860,840,730,870,440,150,192,0],[27534,"Iliman Ndiaye","RW/CF",83,83,"Dynamic Stars",860,890,810,680,880,770,820,460,0,0,0],[27533,"Iñaki Williams","RW/CF",83,83,"Dynamic Stars",910,840,830,820,800,760,810,400,0,0,0],[28237,"Jackson Irvine","CM/DM/AM",83,83,"Dynamic Stars",800,710,950,830,770,800,700,800,0,0,0],[25836,"Jamie Vardy","CF",83,93,"Champions",900,900,890,700,810,750,910,509,223,155,0],[19544,"Joan García","GK",83,93,"",614,584,545,613,666,685,360,537,816,790,0],[27835,"Luis Suárez","CF",83,93,"Stars 2026",880,870,830,830,840,760,920,330,130,130,0],[27830,"Luka Vušković","CB/DM",83,93,"Stars 2026",762,713,774,943,752,777,720,891,233,231,0],[27829,"Malang Sarr","CB/LB",83,93,"Stars 2026",809,799,807,879,765,795,526,919,129,135,0],[16321,"Marcos Llorente","RB/CM/RM",83,93,"",870,790,880,750,800,790,720,800,124,144,0],[11519,"Marquinhos","CB/RB",83,93,"",799,747,779,859,789,829,559,919,138,135,0],[15467,"Mike Maignan","GK",83,93,"",658,631,615,752,616,629,293,483,806,795,0],[19041,"Moisés Caicedo","DM/CM",83,93,"",759,779,900,780,820,822,670,895,151,158,0],[25990,"Nico Paz","AM/CM",83,93,"Stars",820,800,790,720,880,840,830,570,182,139,1],[29315,"Nico Paz","AM/CM",83,93,"Season Pass",820,800,851,710,880,860,860,570,182,139,0],[27831,"Patrick Berg","DM/CM",83,93,"Stars 2026",700,710,930,750,850,900,780,850,214,135,0],[24065,"Pau Cubarsí","CB",83,93,"",789,739,809,869,839,849,459,889,190,180,0],[27527,"Piero Hincapié","CB/LB",83,83,"Dynamic Stars",880,780,830,840,770,790,480,880,0,0,0],[27532,"Rayan Aït-Nouri","LB/LWB",83,83,"Dynamic Stars",880,860,830,660,830,810,600,790,0,0,0],[25986,"Rayan Cherki","RW/AM",83,93,"Stars 2025",809,863,779,709,929,879,819,389,148,164,0],[27530,"Ronwen Williams","GK",83,83,"Dynamic Stars",610,590,0,600,590,610,0,490,810,790,0],[15929,"Scott McTominay","CM/AM/DM",83,93,"",780,650,880,850,810,800,820,800,134,146,0],[25991,"Sem Steijn","AM/CM",83,93,"Stars 2025",790,820,939,759,833,824,879,506,184,195,0],[27537,"Takefusa Kubo","RW/RM",83,83,"Dynamic Stars",850,890,770,640,880,800,810,530,0,0,0],[28238,"Tarik Muharemović","CB",83,83,"Dynamic Stars",800,720,810,920,760,770,560,920,0,0,0],[25093,"Tony Adams","CB",83,93,"Classic",779,723,859,939,749,779,589,929,257,161,1],[28658,"Vozinha","GK",83,93,"Cult Heroes",540,471,523,621,547,552,282,431,814,812,0],[25097,"Walter Zenga","GK",83,93,"Classic",700,670,671,660,600,610,470,560,820,790,0],[28330,"Xherdan Shaqiri","AM/RW",83,93,"Cult Heroes",779,869,790,729,859,859,802,559,131,120,0],[28239,"Yoane Wissa","CF/LW",83,83,"Dynamic Stars",890,910,810,740,820,780,870,350,0,0,0],[25846,"Ángel Di María","RW/LW",83,93,"Champions",870,890,769,629,880,870,820,489,127,229,0],[27535,"Abdukodir Khusanov","CB/RB",82,82,"Dynamic Stars",924,808,748,817,758,778,458,837,194,190,0],[27522,"Andrew Robertson","LB/LWB",82,82,"Dynamic Stars",768,808,828,719,808,868,628,818,159,195,0],[27538,"Arda Güler","AM/RW/CM",82,82,"Dynamic Stars",779,849,799,579,879,888,809,629,215,198,0],[21921,"Arda Güler","RM/AM/CM",82,92,"",769,839,800,597,873,917,799,639,186,168,0],[28242,"Chris Wood","CF",82,82,"Dynamic Stars",769,688,799,949,828,758,868,459,211,234,0],[18169,"Cole Palmer","AM/RW",82,92,"",789,829,789,679,867,868,829,526,173,135,0],[25849,"Cristiano Ronaldo","RM/RW",82,92,"Champions",900,910,790,720,910,780,770,320,201,184,1],[27526,"Darwin Núñez","CF/LW",82,82,"Dynamic Stars",908,799,858,828,778,758,807,418,151,150,0],[14124,"Emiliano Martínez","GK",82,92,"",552,541,569,697,611,624,310,472,800,800,0],[19972,"Enzo Fernández","CM/AM/DM",82,92,"",737,786,859,679,836,860,781,739,174,159,0],[23268,"Fermín López","AM/CM/LW",82,92,"",769,813,845,599,840,860,850,719,149,132,0],[15307,"Frenkie de Jong","CM/DM",82,92,"",746,809,806,700,870,900,690,760,165,136,0],[25098,"Gaizka Mendieta","RM/CM",82,92,"Classic",800,830,900,670,820,820,800,700,240,213,0],[25982,"James Trafford","GK",82,92,"Stars 2025",620,590,600,580,600,620,291,481,810,790,0],[12336,"Jan Oblak","GK",82,92,"",549,530,650,660,601,610,320,430,799,797,0],[28356,"João Pedro","CF/SS/AM",82,92,"Season Pass",830,830,801,800,860,830,870,290,122,121,1],[19396,"Joško Gvardiol","LB/CB",82,92,"",800,720,760,830,780,790,662,855,208,181,0],[16568,"Jules Koundé","RB/CB",82,92,"",830,764,823,853,770,780,547,870,167,150,0],[18154,"Jurrien Timber","RB/LB/CB",82,92,"",799,769,799,819,789,809,539,879,200,130,0],[27536,"Kang-in Lee","AM/RW",82,82,"Dynamic Stars",799,879,808,638,858,868,778,559,198,153,0],[7957,"Kevin De Bruyne","AM/CM",82,92,"",739,709,709,709,879,919,809,689,130,133,0],[1498,"Luka Modrić","CM/DM",82,92,"",669,819,749,629,919,929,729,749,148,186,0],[17342,"Marc Cucurella","LB/RB",82,92,"",774,819,867,719,808,818,596,863,202,171,0],[25835,"Mario Balotelli","CF/LW",82,92,"Champions",849,799,709,899,859,779,880,239,151,235,0],[13728,"Martin Ødegaard","AM/CM",82,92,"",739,829,814,628,866,904,778,693,161,153,0],[18422,"Morgan Rogers","AM/LW/RW",82,92,"",810,840,840,740,830,810,820,530,135,138,0],[27528,"Patrik Schick","CF",82,82,"Dynamic Stars",810,730,770,890,830,780,910,400,248,196,0],[24597,"Paul Gascoigne","AM/CM",82,92,"Classic",750,800,690,800,890,820,820,500,147,126,0],[17706,"Rayan Cherki","AM/RW",82,92,"",749,849,779,659,919,879,839,459,148,164,0],[28241,"Saud Abdulhamid","RWB/RB",82,82,"Dynamic Stars",908,915,821,715,787,784,527,778,211,159,0],[27833,"Souffian El Karouani","LB/RB",82,92,"Stars 2026",820,840,891,670,820,900,620,780,127,130,0],[28240,"Wilson Isidor","CF/LW",82,82,"Dynamic Stars",888,828,818,798,818,757,848,359,206,253,0],[11114,"Adrien Rabiot","CM/AM",81,91,"",790,670,860,820,780,800,770,770,207,147,0],[17237,"Alexander Isak","CF",81,91,"",826,819,760,809,840,760,880,310,163,170,0],[18243,"Alexis Mac Allister","CM/DM",81,91,"",729,789,827,679,827,849,779,778,150,142,0],[19424,"Anthony Gordon","LW/RW/CF",81,91,"",930,920,830,600,820,780,780,510,144,175,0],[18824,"Antoine Semenyo","RW/LW",81,91,"",860,770,830,810,830,780,810,420,192,175,0],[17125,"Aurélien Tchouaméni","DM/CM/CB",81,91,"",720,690,810,870,790,820,610,880,181,193,0],[19676,"Bradley Barcola","LW/RW",81,91,"",939,898,756,657,834,800,773,379,160,199,0],[17074,"Christian Pulisic","RW/SS",81,91,"",849,879,759,619,849,829,829,506,137,125,0],[16480,"Cody Gakpo","LW/CF",81,91,"",829,769,779,809,829,819,789,409,148,156,0],[19921,"Dani Olmo","AM/RM",81,91,"",739,839,739,699,859,859,799,549,193,221,0],[17212,"Diogo Costa","GK",81,91,"",645,630,607,571,622,640,310,494,800,759,0],[20848,"Elliot Anderson","DM/CM",81,91,"",710,750,880,740,830,850,690,820,152,131,0],[17762,"Eric García","CB/RB/DM",81,91,"",790,740,801,797,798,820,530,882,138,160,0],[17101,"Ferran Torres","CF/LW",81,91,"",839,879,744,739,809,799,879,349,120,123,0],[17565,"João Pedro","CF/SS/AM",81,91,"",809,809,777,817,848,791,862,308,122,121,0],[17656,"Jérémy Doku","LW/RW/LM",81,91,"",850,920,720,700,920,820,760,300,163,134,0],[18301,"Marc Guéhi","CB/RB",81,91,"",809,709,799,889,749,789,519,869,164,166,0],[9713,"Marco Carnesecchi","GK",81,91,"",659,605,584,615,590,603,331,488,805,767,0],[18122,"Martín Zubimendi","DM/CM",81,91,"",710,720,810,800,820,830,700,820,130,120,0],[16257,"Phil Foden","AM/RW",81,91,"",778,884,776,599,878,878,798,579,154,153,0],[17270,"Ryan Gravenberch","DM/CM",81,91,"",770,720,810,810,810,810,690,780,184,174,0],[16288,"Rúben Dias","CB",81,91,"",739,699,759,889,799,809,499,889,155,167,0],[17248,"Sandro Tonali","DM/CM",81,91,"",820,730,840,750,800,800,690,800,187,191,0],[15400,"Trent Alexander-Arnold","RB/CM",81,91,"",795,789,788,630,820,920,710,750,145,162,0],[17474,"Unai Simón","GK",81,91,"",624,601,586,618,621,631,293,521,793,767,0],[18691,"Vangelis Pavlidis","CF/AM",81,91,"",769,759,847,819,809,779,889,439,135,141,0],[18877,"Viktor Gyökeres","CF",81,91,"",828,766,829,869,797,759,869,369,139,169,0],[16518,"Éder Militão","CB/RB",81,91,"",830,760,673,849,750,790,510,908,241,259,0],[12427,"Bernardo Silva","CM/AM/RW",80,90,"",649,859,849,559,869,849,739,769,128,161,0],[17089,"Bryan Mbeumo","RW/SS",80,90,"",890,900,820,700,800,780,820,350,150,140,0],[14794,"Denzel Dumfries","RB/RWB/RM",80,90,"",820,680,820,820,780,760,690,750,157,162,0],[16403,"Dávid Hancko","CB/LB",80,90,"",760,720,798,859,743,786,570,878,140,165,0],[17478,"Eberechi Eze","AM/LW",80,90,"",780,840,730,680,840,810,800,530,139,140,0],[18670,"Hugo Ekitiké","CF",80,90,"",880,800,730,720,855,791,854,270,120,153,0],[7293,"Isco","AM/CM",80,90,"",669,829,699,659,869,909,786,589,236,158,0],[18132,"Matheus Cunha","SS/CF/LW",80,90,"",840,820,790,727,840,780,810,399,149,170,0],[17259,"Mattia Zaccagni","LW/AM",80,90,"",818,879,805,642,835,777,755,529,134,132,0],[19966,"Morten Hjulmand","DM/CM",80,90,"",700,670,870,820,780,810,700,820,170,143,0],[18520,"Nico Williams","LW/LM",80,90,"",899,919,750,631,870,778,760,339,139,136,0],[21397,"Pablo Barrios","CM/DM",80,90,"",780,780,840,710,800,810,670,770,187,232,0],[21273,"Piero Hincapié","LB/CB",80,90,"",860,750,790,800,752,780,440,860,206,144,0],[14640,"Reece James","RB/DM",80,90,"",790,700,680,820,780,830,630,840,135,140,0],[21205,"Warren Zaïre-Emery","CM/RB/DM",80,90,"",770,780,850,710,800,810,610,790,178,185,0],[11850,"Youri Tielemans","CM/DM",80,90,"",690,740,770,710,840,860,740,750,170,149,0],[19537,"Abde Ezzalzouli","LW/RM",79,89,"",850,859,771,669,844,771,796,373,144,164,0],[15174,"Ademola Lookman","SS/LW/CF",79,89,"",817,887,737,657,837,777,797,347,132,144,0],[16381,"Alexander Sørloth","CF",79,89,"",807,717,732,918,808,727,856,260,158,134,0],[17261,"Amir Rrahmani","CB",79,89,"",756,638,753,893,745,766,518,884,197,186,0],[14735,"André-Frank Zambo Anguissa","CM/AM",79,89,"",699,688,738,828,779,779,728,749,132,137,0],[17725,"Antony","RW",79,89,"",848,890,769,626,829,789,789,399,144,131,0],[11063,"Aymeric Laporte","CB",79,89,"",759,656,734,842,784,788,493,859,128,130,0],[17263,"Cristian Romero","CB",79,89,"",736,647,717,881,757,777,577,857,135,142,0],[18522,"Dani Vivian","CB/RB",79,89,"",776,737,757,797,747,767,517,856,137,120,0],[16394,"Giovanni Di Lorenzo","RB/RWB/CB",79,89,"",799,749,850,780,750,760,579,810,132,156,0],[21621,"Giuliano Simeone","RM/CF",79,89,"",870,879,869,710,779,750,749,400,143,120,0],[18227,"Matheus Nunes","RB/CM/LM",79,89,"",889,769,781,709,769,790,499,769,159,139,0],[15589,"Stanislav Lobotka","DM/CM",79,89,"",699,779,835,618,861,862,658,769,126,161,0],[20436,"Álex Baena","LM/AM",79,89,"",768,787,778,605,806,864,771,627,128,118,0],[19637,"Alessandro Buongiorno","CB",78,88,"",775,675,756,855,725,765,466,866,166,216,0],[17607,"Alexis Saelemaekers","RM/LM",78,88,"",746,786,796,616,806,777,686,707,117,162,0],[18916,"Charles De Ketelaere","AM/CF/RM",78,88,"",787,686,757,747,827,797,727,507,154,213,0],[13924,"Corentin Tolisso","CM/LM/AM",78,88,"",697,617,817,777,767,818,757,757,144,145,0],[21187,"Gabri Veiga","AM/CM",78,88,"",757,728,728,717,797,807,757,607,193,139,0],[18561,"Jakub Kiwior","CB/DM",78,88,"",806,667,763,818,757,791,428,830,149,142,0],[15463,"Jan Bednarek","CB",78,88,"",725,585,795,885,745,785,515,865,154,139,0],[14873,"João Palhinha","DM/CM",78,88,"",706,616,787,825,746,756,646,846,128,156,0],[21346,"Lewis Hall","LB/LM",78,88,"",764,796,797,642,794,825,558,807,201,186,0],[14344,"Marcus Rashford","LW/CF",78,88,"",897,807,708,718,812,786,802,265,122,131,0],[20279,"Mario Gila","CB",78,88,"",827,746,797,787,737,777,418,817,329,333,0],[25238,"Maxence Lacroix","CB",78,88,"",897,717,746,829,697,737,447,817,253,154,0],[22271,"Micky van de Ven","CB/LB",78,88,"",917,688,707,768,727,727,577,757,235,243,0],[19379,"Omar Marmoush","CF/LW/SS",78,88,"",869,858,737,646,818,781,799,337,194,153,0],[15542,"Pablo Fornals","CM/AM",78,88,"",697,747,805,651,805,827,751,735,149,151,0],[17086,"Pedro Neto","RM/RW",78,88,"",898,907,778,598,787,787,757,367,125,119,0],[17549,"Pedro Porro","RB/RWB",78,88,"",757,808,854,638,777,838,618,739,176,139,0],[13020,"Pierre-Emile Højbjerg","DM/CM",78,88,"",697,616,851,797,784,804,692,776,137,163,0],[19166,"Éderson","CM/DM",78,88,"",788,688,868,708,767,779,688,748,269,349,0],[15663,"Alex Meret","GK",77,87,"",585,554,550,601,587,634,277,486,741,748,0],[19910,"Benjamin Šeško","CF",77,87,"",856,726,726,845,765,696,813,296,151,117,0],[15401,"David Neres","LW/RW",77,87,"",843,864,664,593,833,753,723,395,131,134,0],[18376,"Davide Frattesi","CM/AM",77,87,"",744,775,774,646,744,755,745,704,152,133,0],[17518,"Dejan Kulusevski","AM/RM",77,87,"",773,712,693,712,804,794,724,504,143,143,0],[15265,"Giovani Lo Celso","AM/CM",77,87,"",711,761,670,679,791,797,733,624,146,139,0],[18164,"Gonçalo Ramos","CF/AM",77,87,"",723,693,763,833,773,733,813,423,130,151,0],[16338,"James Maddison","AM/CM",77,87,"",727,777,634,584,835,844,774,624,119,130,0],[18352,"Jan Paul van Hecke","CB",77,87,"",714,654,804,814,744,804,504,844,132,127,0],[19506,"Kenneth Taylor","CM/DM/AM",77,87,"",734,749,784,655,768,786,724,665,233,267,0],[17193,"Lisandro Martínez","CB/LB",77,87,"",700,722,703,812,753,771,511,840,173,136,0],[20563,"Malick Thiaw","CB/DM",77,87,"",755,654,744,865,735,754,475,815,254,247,0],[17322,"Marcos Senesi","CB",77,87,"",743,673,761,775,743,803,492,833,131,119,0],[19758,"Milos Kerkez","LB",77,87,"",795,835,865,694,725,735,485,755,229,173,0],[17724,"Mohammed Kudus","RW/AM",77,87,"",825,834,704,684,824,744,716,345,170,165,0],[17555,"Nayef Aguerd","CB",77,87,"",793,673,703,823,733,743,453,823,214,215,0],[18521,"Oihan Sancet","AM/CM",77,87,"",725,724,765,735,774,764,744,596,127,127,0],[17859,"Ronald Araújo","CB/RB",77,87,"",806,645,695,865,707,745,544,815,183,165,0],[15546,"Vanja Milinković-Savić","GK",77,87,"",636,558,610,696,530,606,267,440,746,732,0],[25869,"Victor Froholdt","CM/RW",77,87,"",735,735,885,665,736,766,716,755,177,153,0],[19701,"Xavi Simons","AM/LM",77,87,"",766,845,735,606,816,796,736,535,188,235,0],[25157,"Alberto Costa","RB",76,86,"",812,743,822,692,732,762,433,753,183,145,0],[18317,"Amine Gouiri","CF/LW",76,86,"",739,758,768,700,787,767,822,341,161,138,0],[22832,"Anatoliy Trubin","GK",76,86,"",575,563,559,642,566,595,439,395,745,717,0],[12383,"Andrew Robertson","LB/LWB",76,86,"",772,783,733,633,743,793,544,773,122,158,0],[16450,"Cucho Hernández","CF/RW",76,86,"",732,792,742,732,782,723,782,372,122,132,0],[7851,"Dan Burn","CB/LB",76,86,"",692,607,761,901,706,711,520,831,196,222,0],[20537,"Diego Moreira","LM/RM",76,86,"",822,862,762,562,763,732,682,532,130,154,0],[21139,"Dodi Lukébakio","RW/LW",76,86,"",830,797,679,683,823,752,749,295,119,114,0],[25566,"Estêvão Willian","RW/RM",76,86,"",851,864,692,552,822,751,751,311,133,132,0],[12194,"Fabian Schär","CB",76,86,"",693,593,673,822,743,763,612,842,219,183,0],[15615,"Fikayo Tomori","CB/RB",76,86,"",813,734,714,773,704,743,454,824,147,142,0],[14982,"Franck Kessié","CM/AM",76,86,"",692,662,753,812,712,723,702,713,157,134,0],[18236,"Fredrik Aursnes","CM/RM/RB",76,86,"",714,734,854,674,763,763,634,734,114,114,0],[15723,"Harvey Barnes","LW/LM",76,86,"",893,785,723,665,783,724,793,303,125,135,0],[20428,"Igor Paixão","LW/RW",76,86,"",831,851,671,623,800,741,752,342,112,112,0],[15397,"Iñaki Williams","RW/CF",76,86,"",882,743,772,763,742,713,712,312,124,136,0],[17897,"Loïs Openda","CF",76,86,"",903,914,714,724,744,714,763,163,130,125,0],[11169,"Marc Bartra","CB/RB",76,86,"",712,728,728,800,703,730,568,793,166,180,0],[15045,"Matteo Politano","RW/RM",76,86,"",772,861,761,522,792,780,732,542,143,146,0],[15402,"Matthijs de Ligt","CB",76,86,"",716,642,652,864,732,762,524,832,114,117,0],[15709,"Moussa Niakhaté","CB/LB",76,86,"",744,659,767,821,719,738,458,824,119,144,0],[22857,"Natan","CB",76,86,"",759,671,738,841,722,727,450,801,206,183,0],[18127,"Nico González","DM/CM",76,86,"",694,614,734,754,773,804,644,794,114,185,0],[19403,"Noa Lang","LW/CF",76,86,"",772,838,745,595,808,761,750,408,115,139,0],[17160,"Nuno Tavares","LB/LWB",76,86,"",833,733,702,743,738,743,507,673,123,113,0],[18182,"Pepê","LW/RW",76,86,"",837,843,743,558,792,757,702,461,127,123,0],[13949,"Rafa Silva","RW/SS",76,86,"",822,859,742,542,806,749,752,432,138,139,0],[23034,"Samu Aghehowa","CF",76,86,"",842,732,701,852,740,687,829,220,122,123,0],[25035,"Strahinja Pavlović","CB",76,86,"",773,644,806,853,703,744,474,804,181,202,0],[17745,"Sven Botman","CB",76,86,"",702,620,712,881,720,736,502,851,140,168,0],[18148,"Tino Livramento","RB/LB",76,86,"",802,771,722,680,762,742,442,779,133,140,0],[17473,"Yeray Álvarez","CB/RB",76,86,"",711,681,671,801,731,780,468,841,150,133,0],[12497,"Yuri Berchiche","LB/RB",76,86,"",723,733,764,783,734,753,514,784,121,150,0],[14686,"Álex Berenguer","LM/RM",76,86,"",764,814,784,604,774,794,733,554,119,128,0],[22380,"Álvaro Valles","GK",76,86,"",577,547,525,609,597,580,294,495,763,712,0],[20856,"Aitor Paredes","CB/RB",75,85,"",719,660,699,808,706,736,489,818,137,165,0],[21736,"Alan Varela","DM/CM",75,85,"",669,709,767,719,748,767,549,739,113,145,0],[17712,"Amad Diallo","RW/RM",75,85,"",790,844,734,535,792,737,719,520,171,198,0],[19898,"Andreas Schjelderup","LW/RW",75,85,"",759,821,738,585,798,759,738,389,270,227,0],[21274,"Andrey Santos","DM/CM",75,85,"",642,713,772,732,731,751,662,781,178,176,0],[18723,"Anthony Elanga","RW/LW",75,85,"",892,913,683,637,752,712,707,281,229,181,0],[13823,"Dani Ceballos","CM/AM",75,85,"",676,749,689,610,820,799,601,690,141,136,0],[17893,"Danilho Doekhi","CB",75,85,"",720,633,726,819,708,719,499,807,126,149,0],[6668,"Danny Welbeck","CF",75,85,"",749,699,700,757,765,728,789,368,135,119,0],[17927,"Dominik Greif","GK",75,85,"",515,473,590,520,527,571,204,422,747,700,0],[23892,"Georgiy Sudakov","AM/LM",75,85,"",701,771,741,671,511,781,773,721,187,210,0],[7400,"Harry Maguire","CB",75,85,"",691,591,712,910,691,740,551,827,147,145,0],[17073,"Joelinton","CM/LW",75,85,"",692,612,802,831,702,712,692,742,136,124,0],[19674,"Malo Gusto","RB/RWB",75,85,"",802,822,781,641,732,742,462,731,202,242,0],[12225,"Mario Pašalić","CM/AM",75,85,"",690,650,731,681,780,781,741,611,117,166,0],[17606,"Matteo Gabbia","CB",75,85,"",718,677,730,809,729,748,401,839,240,128,0],[11675,"Nick Pope","GK",75,85,"",550,507,516,674,512,534,232,521,715,741,0],[24356,"Pavel Šulc","AM/CF",75,85,"",720,749,788,663,753,752,778,489,131,141,0],[14049,"Rodrigo Bentancur","DM/CM",75,85,"",701,661,710,700,759,760,600,750,117,152,0],[17066,"Samuel Chukwueze","RM/LM",75,85,"",781,860,671,610,820,748,720,300,125,126,0],[21367,"Senne Lammens","GK",75,85,"",568,561,518,647,537,566,260,459,722,728,0],[20342,"Tomás Araújo","CB/RB",75,85,"",801,722,733,791,712,742,382,782,228,207,0],[19889,"Valentin Barco","CM/LWB",75,85,"",730,798,768,546,769,791,540,750,242,115,0],[16266,"Yoane Wissa","CF/LW",75,85,"",780,810,739,710,749,719,779,296,122,155,0],[6721,"Chris Smalling","CB/RB",74,84,"",700,629,679,886,689,718,488,800,154,143,0],[23214,"Christos Mandas","GK",74,84,"",619,619,478,605,570,578,298,442,722,696,0],[13868,"Davide Zappacosta","RB/RWB/LWB",74,84,"",770,720,749,629,719,780,560,729,122,120,0],[13817,"Diego Llorente","CB",74,84,"",691,631,697,788,717,737,483,798,138,159,0],[23996,"Gianluca Prestianni","LW/RW",74,84,"",789,849,732,580,801,741,748,284,283,230,0],[18382,"Nicolò Rovella","DM/CM",74,84,"",708,748,704,628,768,768,458,749,148,109,0],[21812,"Nikola Krstović","CF",74,84,"",748,720,743,779,728,648,783,358,122,156,0],[16478,"Pablo Rosario","DM/CM",74,84,"",677,657,745,772,693,713,597,744,156,121,0],[18335,"Raoul Bellanova","RB/RWB/RM",74,84,"",859,721,760,679,730,749,380,700,114,127,0],[16521,"Timothy Weah","RB/RM/LM",74,84,"",810,805,720,620,720,699,640,599,123,137,0],[19493,"Tyler Morton","DM/CM",74,84,"",708,679,779,634,749,774,611,729,248,216,0],[17888,"Albert Gudmundsson","SS/LW",73,83,"",778,797,717,608,768,746,787,277,156,156,0],[20163,"Alexander Bah","RB/RM",73,83,"",798,768,728,678,698,697,478,688,156,125,0],[13357,"Danilo Cataldi","DM/CM",73,83,"",667,677,697,656,737,756,606,726,120,115,0],[11891,"Emerson Palmieri","LB/LWB",73,83,"",727,736,746,621,727,762,507,706,108,159,0],[18975,"Francisco Moura","LB/LWB",73,83,"",726,726,726,656,706,756,517,686,196,284,0],[17461,"Giacomo Raspadori","SS/CF",73,83,"",746,796,667,576,795,746,755,325,129,125,0],[18186,"Gianluca Scamacca","CF",73,83,"",728,671,668,826,748,687,778,318,159,158,0],[20238,"Gorka Guruzeta","CF/SS",73,83,"",708,658,708,785,747,709,769,376,155,150,0],[20565,"Isak Hien","CB",73,83,"",784,657,691,828,678,737,328,777,114,136,0],[21127,"Josip Šutalo","CB",73,83,"",727,656,706,796,697,716,376,781,128,134,0],[15131,"Marc Roca","DM/CM",73,83,"",666,617,717,709,737,768,577,737,158,109,0],[24626,"Mikel Jauregizar","CM",73,83,"",687,698,747,687,727,728,592,687,130,217,0],[16263,"Nicolás Tagliafico","LB/RB",73,83,"",692,722,712,706,728,707,499,751,146,141,0],[19361,"Odilon Kossounou","CB/RB",73,83,"",798,687,688,788,678,718,338,797,271,162,0],[25788,"Oliver Provstgaard","CB",73,83,"",704,637,713,826,695,712,396,785,243,117,0],[18044,"Souffian El Karouani","LB/RB",73,83,"",783,729,768,587,707,817,499,688,114,118,0],[18771,"Tijjani Noslin","CF/RW",73,83,"",786,806,686,696,703,701,726,311,139,126,0],[14978,"Amine Harit","RW/AM",72,82,"",805,765,655,555,785,754,615,375,118,122,0],[22381,"Clinton Mata","CB/RB",72,82,"",775,715,706,705,676,696,425,746,129,140,0],[22274,"Ernest Nuamah","RW/LW",72,82,"",832,852,682,593,740,663,692,213,106,157,0],[20178,"Himad Abdelli","CM/AM",72,82,"",674,666,735,692,744,704,684,534,126,151,0],[17288,"Keito Nakamura","LW/RW",72,82,"",745,755,774,624,715,704,724,384,139,107,0],[21365,"Abner","LB/RB",71,81,"",752,742,692,602,672,702,463,702,166,154,0],[17804,"Angel Gomes","AM/CM/SS",71,81,"",654,804,664,574,724,733,634,614,109,112,0],[20220,"CJ Egan-Riley","CB/RB",71,81,"",696,684,748,748,673,698,379,733,146,168,0],[9501,"Geoffrey Kondogbia","DM/CB",71,81,"",602,572,632,812,703,717,493,772,165,128,0],[18311,"Mads Bidstrup","CM",71,81,"",711,684,808,642,691,693,501,697,114,166,0],[20748,"Bamo Meïté","CB/DM",70,80,"",679,659,699,739,659,699,349,749,154,101,0]];
 const OF=["SPE","ACC","STA","STR","CON","PAS","SHO","TAC"],GKS=["GKR","GKH"],ALL=[...OF,...GKS];
 const UZ={SPE:"TEZLIK",ACC:"TEZLANISH",STA:"CHIDAMLILIK",STR:"KUCH",CON:"NAZORAT",PAS:"PAS",SHO:"ZARBA",TAC:"TORTIB OLISH",GKR:"REAKSIYA",GKH:"QO‘L BILAN"};
-const EN={SPE:"Speed",ACC:"Acceleration",STA:"Stamina",STR:"Strength",CON:"Ball control",PAS:"Passing",SHO:"Shooting",TAC:"Tackling",GKR:"Reflexes",GKH:"Handling"};
+const EN={SPE:"Speed",ACC:"Acceleration",STA:"Stamina",STR:"Strength",CON:"Control",PAS:"Passing",SHO:"Shooting",TAC:"Tackling",GKR:"Shot stopping",GKH:"Handling"};
 /* 1 ball = bardan necha %. Sakibpro skrinshotlari (foiz pastga qirqilgan) + o'yindagi Kane tekshiruvi */
 const WG={
   ATT:{n:"Hujum (CF, SS, LW, RW)",w:{SPE:1.592,ACC:1.281,STA:.53,STR:1.538,CON:2.108,PAS:1.029,SHO:.972,TAC:.99}},
@@ -326,32 +345,54 @@ const WG={
   GK:{n:"Darvozabon",w:{GKR:100/22,GKH:100/22}}
 };
 const GRP={CF:"ATT",SS:"ATT",LW:"ATT",RW:"ATT",CB:"DEF",LB:"DEF",RB:"DEF",LWB:"DEF",RWB:"DEF",CM:"MID",DM:"MID",AM:"MID",LM:"MID",RM:"MID",GK:"GK"};
-const CAT={fit:{n:"Fitnes",s:["SPE","ACC","STA","STR"],c:[25,75,225],ic:"❤"},tec:{n:"Texnik",s:["CON","PAS","SHO","TAC"],c:[25,75,225],ic:"▲"},gk:{n:"Darvozabon",s:GKS,c:[15,40,150],ic:"✋"},spe:{n:"Maxsus",s:OF,c:[90,240,400],ic:"★"}};
+const CAT={fit:{n:"Fitnes",en:"FITNESS",s:["SPE","ACC","STA","STR"],c:[25,75,225],ic:"❤",st:"Speed (SPE), Acceleration (ACC), Stamina (STA), Strength (STR)"},
+  tec:{n:"Texnik",en:"TECHNICAL",s:["CON","PAS","SHO","TAC"],c:[25,75,225],ic:"▲",st:"Ball Control (CON), Distribution (PAS), Shooting (SHO), Tackling (TAC)"},
+  gk:{n:"Darvozabon",en:"GOALKEEPING",s:GKS,c:[15,40,150],ic:"✋",st:"Shot Stopping (GKR), Handling (GKH)"},
+  spe:{n:"Maxsus",en:"SPECIAL",s:OF,c:[90,240,400],ic:"★",st:"Maxsus murabbiylar istalgan statni kuchaytira oladi"}};
 const TIER=["COMMON","RARE","LEGENDARY"],TC=["com","rar","leg"],BONUS=[.05,.10,.20],DISC=[0,5,10,15,20,30];
+const FORM={
+ "4-3-3":[["GK",50,90],["LB",11,66],["CB",37,71],["CB",63,71],["RB",89,66],["CM",24,45],["CM",50,49],["CM",76,45],["LW",13,19],["CF",50,13],["RW",87,19]],
+ "4-4-2":[["GK",50,90],["LB",11,66],["CB",37,71],["CB",63,71],["RB",89,66],["LM",11,40],["CM",37,46],["CM",63,46],["RM",89,40],["CF",36,14],["CF",64,14]],
+ "3-5-2":[["GK",50,90],["CB",24,70],["CB",50,73],["CB",76,70],["LM",9,43],["CM",30,49],["AM",50,32],["CM",70,49],["RM",91,43],["CF",36,12],["CF",64,12]],
+ "3-2-3-2":[["GK",50,90],["CB",24,71],["CB",50,74],["CB",76,71],["CM",36,53],["CM",64,53],["LW",9,35],["AM",50,32],["RW",91,35],["CF",36,11],["CF",64,11]]};
+const FN=Object.keys(FORM);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=v=>{v=Math.round(Math.min(100,v)*10)/10;return v.toFixed(1)};
 const fmtG=v=>{v=Math.round(v*10)/10;return v%1?v.toFixed(1):String(v)};
+const pc1=v=>(Math.floor(v*10)/10).toFixed(1);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const DBP=DB.map(r=>{const pos=r[2].split("/");return{id:r[0],name:r[1],posTxt:r[2],pos0:pos[0],gk:pos[0]==="GK",ovr:r[3],max:r[4],spec:!!r[5],type:r[5]||(r[3]>=80?"Legendary":"Rare"),base:Object.fromEntries(ALL.map((k,i)=>[k,r[6+i]/10])),d26:!!r[16]}});
 let CUST=ls.get("dls27.custom",[]);
 function mkP(c){return{id:c.id,name:c.name,posTxt:c.pos,pos0:c.pos,gk:c.pos==="GK",ovr:c.ovr,max:c.max,spec:c.type==="Maxsus",type:c.type,base:c.base,d26:false,cust:true}}
-let ALLP=()=>[...CUST.map(mkP),...DBP];
-let P,add,plan,gems=0,hist=[],pending=null,cat="fit",smode=ls.get("dls27.smode","game"),toast="",lastRes=null;
+const ALLP=()=>[...CUST.map(mkP),...DBP];
+const byId=id=>ALLP().find(p=>String(p.id)===String(id));
+
+/* ---------- holat ---------- */
+let ST=ls.get("dls27.st7",{}),TEAM=ls.get("dls27.team7",null),gems=ls.get("dls27.gems7",0),hist=[],plan=null;
+let P=null,add=null,sel=null,swapFrom=null,cat="fit",smode=ls.get("dls27.smode","game"),tmode=ls.get("dls27.tmode","rnd"),rf="",modal=null,pending=null;
 const zero=()=>Object.fromEntries(ALL.map(k=>[k,0]));
+function stOf(p){if(!ST[p.id])ST[p.id]=zero();return ST[p.id]}
+function ctx(p){P=p;add=stOf(p);return p}
 const isGK=()=>P.gk;
 const keys=()=>isGK()?GKS:OF;
 const W=()=>WG[GRP[P.pos0]||"MID"].w;
 const cap=()=>Math.max(0,Math.min(10,P.max-P.ovr));
 const full=()=>cap()/10;
 const used=(a=add)=>keys().reduce((s,k)=>s+a[k]*W()[k],0)/100;
-const ovrUp=(a=add)=>Math.min(cap(),Math.floor(used(a)/ (full()||1)*cap()+1e-6));
+const ovrUp=(a=add)=>Math.min(cap(),Math.floor(used(a)/(full()||1)*cap()+1e-6));
 const pct=(a=add)=>full()?Math.min(100,used(a)/full()*100):0;
 function room(k,a=add){const left=full()-used(a);const r=Math.min(100-(P.base[k]+a[k]),left/(W()[k]/100));return r>1e-6?r:0}
-const vc=v=>v>=90?"v90":v>=80?"v80":v>=70?"v70":v>=60?"v60":"v0";
-function rnd(n){return Math.floor(Math.random()*n)}
+const canUp=p=>{ctx(p);return keys().some(k=>room(k)>0)};
+const vc=v=>v>=99.95?"max":v>=90?"v90":v>=80?"v80":v>=70?"v70":v>=60?"v60":"v0";
+const rnd=n=>Math.floor(Math.random()*n);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function price(c,t){return Math.floor(CAT[c].c[t]*(100-(+$("disc").value||0))/100)}
+const discV=()=>+$("disc").value||0;
+const price=(c,t)=>Math.floor(CAT[c].c[t]*(100-discV())/100);
+const save=()=>{ls.set("dls27.st7",ST);ls.set("dls27.team7",TEAM);ls.set("dls27.gems7",gems)};
+const snap=()=>JSON.stringify({ST,gems});
+function pushH(txt,cost){hist.push({txt,cost,s:snapBefore});if(hist.length>80)hist.shift()}
+let snapBefore=null;
 
 /* o'sishni berish: stat 100 ga yoki OVR +10 ga yetsa, qolgani teng bo'linadi */
 function award(amt){
@@ -366,137 +407,327 @@ function award(amt){
   ks.forEach(k=>add[k]+=want[k]);
   return want;
 }
-function finish(c,t,got,cost,snap,bonus){
-  gems+=cost;
-  const ks=Object.keys(got).filter(k=>got[k]>1e-9);
-  hist.push({txt:`${CAT[c].n} ${TIER[t].toLowerCase()}: ${ks.map(k=>k+" +"+fmtG(got[k])).join(", ")||"o‘sish yo‘q"}`,cost,snap});
-  lastRes={ks,got,bonus};
-  toast=bonus?"BONUS! O‘sish 1,5 barobar bo‘ldi.":"";
-  render();
+
+/* ---------- jamoa ---------- */
+function defaultTeam(){
+  const used=new Set(),pool=DBP.filter(p=>!p.spec&&p.max>p.ovr&&!p.d26).sort((a,b)=>b.ovr-a.ovr||b.max-a.max);
+  const take=f=>{const p=pool.find(x=>!used.has(x.name)&&f(x));if(p){used.add(p.name);return p.id}return null};
+  const xi=FORM["4-3-3"].map(([pos])=>take(p=>p.posTxt.split("/").includes(pos))||take(p=>GRP[p.pos0]===GRP[pos]));
+  const sp=DBP.filter(p=>p.spec&&p.max>p.ovr).sort((a,b)=>b.ovr-a.ovr);const subs=[];
+  for(const p of sp){if(subs.length>=4)break;if(!used.has(p.name)){used.add(p.name);subs.push(p.id)}}
+  subs.push(take(p=>p.gk));while(subs.length<8)subs.push(take(p=>!p.gk));
+  return{f:"4-3-3",xi,subs};
 }
-function hire(c,t){
-  const cost=price(c,t),bonus=Math.random()<BONUS[t],snap={...add},avail=CAT[c].s.filter(k=>room(k)>0);
-  if(!avail.length)return;
-  if(c==="spe"){pending={t,cost,snap,bonus,n:t+2,picks:[],pair:null,sel:[]};if(smode==="game")nextPair();lastRes=null;toast="";render();return}
-  const picks=c==="gk"?(t===2?GKS.filter(k=>room(k)>0):shuffle(avail).slice(0,1)):shuffle(avail).slice(0,t+1);
-  const amt={};picks.forEach(k=>amt[k]=(t+1)*(bonus?1.5:1));
-  finish(c,t,award(amt),cost,snap,bonus);
+if(!TEAM||!TEAM.xi||TEAM.xi.length!==11)TEAM=defaultTeam();
+const teamIds=()=>[...TEAM.xi,...TEAM.subs].filter(x=>x!=null);
+const inTeam=id=>teamIds().some(x=>String(x)===String(id));
+function slotRef(s){const[a,i]=s.split(":");return{a,i:+i}}
+const getSlot=s=>{const r=slotRef(s);return TEAM[r.a][r.i]};
+const setSlot=(s,v)=>{const r=slotRef(s);TEAM[r.a][r.i]=v};
+
+function card(p,o={}){
+  if(!p)return `<button class="pc empty${o.cls||""}" ${o.attr||""} style="${o.style||""}" aria-label="Bo‘sh joy">＋${o.lbl?`<span class="lbl">${esc(o.lbl)}</span>`:""}</button>`;
+  ctx(p);const up=ovrUp(),pr=pct(),ini=p.name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+  const cls=p.cust?" cu":p.spec?" sp":p.type==="Rare"?" rare":"";
+  const last=p.name.split(" ").slice(-1)[0].toUpperCase();
+  return `<button class="pc${cls}${o.cls||""}" ${o.attr||""} style="${o.style||""}" aria-label="${esc(p.name)}, ${p.ovr+up} reyting"><span class="ov${up?" up":""}">${p.ovr+up}</span><span class="av">${esc(ini)}</span><span class="nm">${esc(last)}</span><span class="ps">${esc(p.pos0)}</span>${cap()?`<span class="bar"><b style="width:${pr}%"></b></span>`:""}${o.lbl?`<span class="lbl">${esc(o.lbl)}</span>`:""}${o.extra||""}</button>`;
 }
-function nextPair(){const av=OF.filter(k=>room(k)>0);pending.pair=shuffle(av).slice(0,2)}
-function doneSpecial(list){
-  const p=pending;pending=null;const amt={};list.forEach(k=>amt[k]=(amt[k]||0)+(p.t+1)*(p.bonus?1.5:1));
-  finish("spe",p.t,award(amt),p.cost,p.snap,p.bonus);
-}
-/* ---------- render ---------- */
-function cardFill(pre,a){
-  const up=ovrUp(a),c=$(pre==="c"?"card":"card2");
-  c.className="card"+(P.spec?" sp":P.type==="Rare"?" rare":"");
-  $(pre+"-ovr").textContent=P.ovr+up;$(pre+"-nm").textContent=P.name.split(" ").slice(-1)[0].toUpperCase();$(pre+"-pos").textContent=P.posTxt.replace(/\//g," · ");
-  const u=$(pre+"-up");u.textContent="+"+up;u.classList.toggle("hide",!up);
-}
-function render(){
-  cardFill("c",add);
-  $("m-type").textContent=P.type;$("m-now").textContent=P.ovr+ovrUp();$("m-max").textContent=P.max;
-  $("d26").textContent=P.d26?"Diqqat: bu o‘yinchining statlari manbada hali DLS26 dagidek bo‘lishi mumkin.":(cap()?"":"Bu kartaning reytingi allaqachon maksimal, uni kuchaytirib bo‘lmaydi.");
-  $("pname").textContent=P.name.toUpperCase();
-  $("ptags").textContent=`${P.posTxt} · ${P.type} · ${WG[GRP[P.pos0]||"MID"].n.split(" (")[0]} vaznlari`;
-  const p=pct();
-  $("sg").innerHTML=keys().map(k=>{const v=P.base[k]+add[k];return `<div class="st"><h4>${UZ[k]}</h4><div class="ci ${v>=99.95?"max":vc(v)}">${v>=99.95?"100":fmt(v)}</div><em>${add[k]>1e-9?"+"+fmtG(add[k]):""}</em></div>`}).join("")+
-   `<div class="dev"><h4>RIVOJLANISH</h4><div class="ring" style="--p:${p}%"><div>${(Math.floor(p*10)/10).toFixed(1)}%</div></div><div class="ovrnote">OVR <b>${P.ovr+ovrUp()}</b> → maks <b>${P.ovr+cap()}</b></div></div>`;
+function renderTeam(){
+  const F=FORM[TEAM.f];$("fname").textContent=TEAM.f;
+  $("slots").innerHTML=F.map(([pos,x,y],i)=>{const id=TEAM.xi[i],p=id!=null?byId(id):null,s="xi:"+i;
+    return card(p,{style:`left:${x}%;top:${y}%`,attr:`data-slot="${s}"`,cls:(sel===s?" sel":"")+(swapFrom&&swapFrom!==s?" swp":""),lbl:p?"":pos})}).join("");
+  $("subgrid").innerHTML=TEAM.subs.map((id,i)=>{const p=id!=null?byId(id):null,s="subs:"+i;return card(p,{attr:`data-slot="${s}"`,cls:(sel===s?" sel":"")+(swapFrom&&swapFrom!==s?" swp":"")})}).join("");
+  $("subcnt").textContent=TEAM.subs.filter(x=>x!=null).length+"/8";
+  const xs=TEAM.xi.map(id=>id!=null&&byId(id)).filter(Boolean);
+  $("teamovr").textContent=xs.length?"O‘rtacha reyting "+Math.round(xs.reduce((s,p)=>(ctx(p),s+p.ovr+ovrUp()),0)/xs.length):"";
+  $("rescount").textContent="("+ALLP().length+")";
   $("gems").textContent=gems.toLocaleString();
-  document.querySelectorAll(".tab").forEach(b=>{b.classList.toggle("on",b.dataset.cat===cat);b.disabled=(b.dataset.cat==="gk")!==isGK()});
-  $("smode").classList.toggle("hide",cat!=="spe");
-  document.querySelectorAll("#smode button").forEach(b=>b.classList.toggle("on",b.dataset.mode===smode));
-  $("ccs").innerHTML=TIER.map((t,i)=>{const pr=price(cat,i),fu=CAT[cat].c[i],can=CAT[cat].s.some(k=>room(k)>0)&&!pending;
-    const d=cat==="spe"?`1 o‘yinchi<br>${i+2} ta tanlov, har biri +${i+1}<br>${BONUS[i]*100}% bonus (×1,5)`:cat==="gk"?`1 tasodifiy GK<br>${i<2?`1 stat, +${i+1}`:"ikkala stat, +3"}<br>${BONUS[i]*100}% bonus (×1,5)`:`${i+1} tasodifiy o‘yinchi<br>${i+1} ta stat, har biri +${i+1}<br>${BONUS[i]*100}% bonus (×1,5)`;
-    return `<button class="cc ${TC[i]}" data-hire="${i}" ${can?"":"disabled"}><span class="t">${t}</span><span class="ic">${CAT[cat].ic}</span><span class="d">${d}</span><span class="p">${pr}${pr<fu?`<del>${fu}</del>`:""}<small>${pr<fu?$("disc").value+"% chegirma":"gem"}</small></span></button>`}).join("");
-  renderPick();
-  $("toast").innerHTML=(toast?`<div class="toast">${esc(toast)}</div>`:"")+(lastRes&&lastRes.ks.length?`<div class="result">${lastRes.ks.map(k=>{const v=P.base[k]+add[k];return `<div class="rl"><span class="lb">${EN[k]}</span><span class="tr"><i style="width:${Math.min(100,v)}%"></i></span><span class="vv">${fmt(v)}</span><span class="gg">+${fmtG(lastRes.got[k])}</span></div>`}).join("")}</div>`:"");
-  $("log").innerHTML=hist.slice().reverse().map(h=>`<li><span>${esc(h.txt)}</span><span>${h.cost} gem</span></li>`).join("");
-  $("undo").disabled=!hist.length||!!pending;
-  buildManual();
+  const t=sel&&getSlot(sel)!=null?byId(getSlot(sel)):null;
+  $("tgtpill").innerHTML=tmode==="one"?(t?`Murabbiy faqat: <b>${esc(t.name)}</b>`:"Murabbiy uchun o‘yinchini tanlang"):"Murabbiylar: <b>tasodifiy asosiy o‘yinchilar</b>";
+  save();
 }
-function renderPick(){
-  const p=pending;if(!p){$("pick").innerHTML="";return}
-  const head=`<h3>MAXSUS ${TIER[p.t]}: ${p.n} TA STATNI TANLANG</h3>`;
-  if(smode==="game"){
-    const pr=p.pair||[];
-    $("pick").innerHTML=`<div class="box">${head}<p class="note">Har qadamda ikkitadan biri. O‘sish hammasi tanlangandan keyin beriladi.</p><div class="pair">${pr.map((k,i)=>`${i?'<b>yoki</b>':""}<button class="opt" data-pp="${k}"><b>${k}</b><div class="ci ${vc(P.base[k]+add[k])}">${Math.floor(P.base[k]+add[k])}</div><small>${EN[k]}</small></button>`).join("")}</div><div class="cnt">${p.picks.length}/${p.n}</div>${p.picks.length?`<p class="note" style="text-align:center">Tanlandi: ${p.picks.join(", ")}</p>`:""}</div>`;
-  }else{
-    const av=OF.filter(k=>room(k)>0),need=Math.min(p.n,av.length);
-    $("pick").innerHTML=`<div class="box">${head}<p class="note">Erkin rejim: istalgan ${p.n} ta statni belgilang.</p><div class="chips">${av.map(k=>`<button class="chip${p.sel.includes(k)?" on":""}" data-fs="${k}">${k} · ${fmt(P.base[k]+add[k])}</button>`).join("")}</div><div class="cnt">${p.sel.length}/${need}</div><div class="row"><button class="btn go" id="fs-ok" ${p.sel.length===need?"":"disabled"}>✓ Tasdiqlash</button></div></div>`;
-  }
+
+/* ---------- o'yinchi paneli ---------- */
+function miniStats(p){ctx(p);return `<div class="mst">${keys().map(k=>{const v=p.base[k]+add[k];return `<div><span>${k}</span><b class="${vc(v)}">${v>=99.95?100:Math.floor(v)}</b></div>`}).join("")}</div>`}
+function renderSide(){
+  const s=sel&&getSlot(sel)!=null?byId(getSlot(sel)):null;
+  if(!s){$("side").classList.add("hide");$("lm").classList.remove("hide");return}
+  $("lm").classList.add("hide");$("side").classList.remove("hide");ctx(s);
+  const up=ovrUp(),cls=s.spec?" sp":s.type==="Rare"?" rare":"";
+  $("side").innerHTML=`<button class="x" data-close="side" aria-label="Yopish">✕</button>
+   <div class="mini${cls}"><div style="flex:1;min-width:0"><h4>${esc(s.name.toUpperCase())}</h4>${miniStats(s)}<div class="meta">${esc(s.posTxt)} · ${esc(s.type)} · OVR ${s.ovr+up} / maks ${s.ovr+cap()}</div></div>${card(s,{cls:" pcs"})}</div>
+   <div class="acts">
+    <button class="ab" data-act="dev"><span class="g">◎</span>RIVOJLANISH</button>
+    <button class="ab" data-act="man" ${cap()?"":"disabled"}><span class="g">🎚</span>QO‘LDA</button>
+    <button class="ab" data-act="spe" ${cap()&&!s.gk?"":"disabled"}><span class="g">★</span>MAXSUS</button>
+    <button class="ab ${tmode==="one"?"on":""}" data-act="one"><span class="g">🎯</span>FAQAT SHU</button>
+    <button class="ab" data-act="clr" ${keys().some(k=>add[k]>1e-9)?"":"disabled"}><span class="g">⟲</span>TOZALASH</button>
+    <button class="ab" data-act="rm"><span class="g">⤓</span>OLIB TASHLASH</button>
+   </div>
+   <button class="wide" data-act="coach"><span>🏋</span><span>MURABBIY YOLLASH<small>${tmode==="one"?"faqat shu o‘yinchi":"tasodifiy asosiy o‘yinchilar"}</small></span></button>
+   <button class="wide dk" data-act="swap"><span>⇄</span><span>ALMASHTIRISH<small>${swapFrom?"boshqa kartani yoki zaxiradan birini bosing":"maydon, zaxira yoki bazadan"}</small></span></button>
+   ${s.d26?`<p class="note" style="font-size:10px;font-weight:700">Diqqat: bu o‘yinchining statlari manbada hali DLS26 dagidek bo‘lishi mumkin.</p>`:""}
+   ${cap()?"":`<p class="note" style="font-size:10px;font-weight:700">Bu karta allaqachon maksimal, kuchaytirib bo‘lmaydi.</p>`}`;
 }
+
+/* ---------- zaxira / baza ---------- */
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+let resMode="browse";
+function openRes(mode){resMode=mode;$("res").classList.remove("hide");$("side").classList.add("hide");renderRes()}
+function renderRes(){
+  const q=norm($("rq").value.trim()),so=$("rsort").value,ty=$("rtype").value;
+  let r=ALLP().filter(p=>(!q||norm(p.name).includes(q))&&(!rf||(rf==="GK"?p.gk:GRP[p.pos0]===rf))&&(!ty||(ty==="C"?p.cust:ty==="S"?p.spec:!p.spec)));
+  r.sort(so==="name"?(a,b)=>a.name.localeCompare(b.name):so==="max"?(a,b)=>b.max-a.max||b.ovr-a.ovr:(a,b)=>(b.cust?1:0)-(a.cust?1:0)||b.ovr-a.ovr||b.max-a.max);
+  $("rnote").textContent=(resMode==="swap"||resMode==="fill"?"Tanlangan joyga qo‘yish uchun kartani bosing. ":"Kartani bosing: tanlangan joyga qo‘yiladi. ")+r.length+" ta o‘yinchi"+(r.length>80?", birinchi 80 tasi":"");
+  $("rlist").innerHTML=r.slice(0,80).map(p=>card(p,{attr:`data-rp="${p.id}"`,cls:inTeam(p.id)?" intm":"",lbl:`${p.ovr}→${p.max}`,extra:p.cust?`<span class="del" data-delc="${p.id}" role="button" aria-label="O‘chirish">✕</span>`:""})).join("")||`<p class="rnote">Hech kim topilmadi.</p>`;
+  document.querySelectorAll("#rf button").forEach(b=>b.classList.toggle("on",b.dataset.rf===rf));
+}
+function placeFromRes(id){
+  const target=swapFrom||sel||firstEmpty()||"subs:7";
+  const ex=teamIds().find(x=>String(x)===String(id));
+  if(ex!=null){const other=[...TEAM.xi.map((x,i)=>["xi:"+i,x]),...TEAM.subs.map((x,i)=>["subs:"+i,x])].find(([,x])=>String(x)===String(id))[0];const t=getSlot(target);setSlot(target,getSlot(other));setSlot(other,t)}
+  else setSlot(target,byId(id).id);
+  swapFrom=null;sel=target;$("res").classList.add("hide");renderAll();toastMsg(byId(id).name+" jamoaga qo‘yildi.");
+}
+const firstEmpty=()=>{let i=TEAM.xi.indexOf(null);if(i>=0)return"xi:"+i;i=TEAM.subs.indexOf(null);return i>=0?"subs:"+i:null};
+
+/* ---------- modallar ---------- */
+function openModal(kind,o={}){modal={kind,...o};renderModal()}
+function closeModal(){modal=null;pending=null;$("modal").innerHTML="";renderAll()}
+function renderModal(){
+  if(!modal){$("modal").innerHTML="";return}
+  const m=modal,k=m.kind;let h="";
+  if(k==="coach")h=coachHTML();
+  else if(k==="dev")h=devHTML(byId(m.id));
+  else if(k==="res")h=resultHTML();
+  else if(k==="spick")h=spickHTML();
+  else if(k==="spe")h=speHTML();
+  else if(k==="man")h=manHTML();
+  else if(k==="info")h=infoHTML();
+  else if(k==="add")h=addHTML();
+  $("modal").innerHTML=`<div class="ov-bg">${h}</div>`;
+  if(k==="man")syncManual();
+  if(k==="add")addInit();
+}
+function coachHTML(){
+  const c=CAT[cat],one=tmode==="one",t=sel&&getSlot(sel)!=null?byId(getSlot(sel)):null;
+  const desc=i=>cat==="spe"?`1 Player<br>+${i+1} Stat Increase<br>${i+2} Random Stats of your choice<br>${BONUS[i]*100}% bonus development chance`
+    :cat==="gk"?`${i+1} Random Player${i?"s":""}<br>+${i+1} Stat Increase<br>${i<2?"1 Random Stat":"Both Stats"}<br>${BONUS[i]*100}% bonus development chance`
+    :`${i+1} Random Player${i?"s":""}<br>+${i+1} Stat Increase<br>${i+1} Random Stat${i?"s":""}<br>${BONUS[i]*100}% bonus development chance`;
+  const elig=cat==="spe"?null:eligible(cat);
+  return `<div class="mtitle">MURABBIYLAR</div><div class="pill gem mgems"><i>💎</i><span>${gems.toLocaleString()}</span><small>sarflangan</small></div><button class="x mclose" data-close="modal" aria-label="Yopish">✕</button>
+  <div class="coach">
+   <div class="cats">
+    <div class="grp"><h4>ASOSIY O‘YINCHILAR</h4>${["fit","tec","gk"].map(x=>`<button data-cat="${x}" class="${cat===x?"on":""}"><span class="g">${CAT[x].ic}</span>${CAT[x].en}</button>`).join("")}</div>
+    <div class="grp"><h4>MAXSUS O‘YINCHILAR</h4><button data-cat="spe" class="${cat==="spe"?"on":""}"><span class="g">★</span>SPECIAL</button></div>
+   </div>
+   <div class="tiers">${TIER.map((tn,i)=>{const pr=price(cat,i),fu=c.c[i];const dis=cat==="spe"?false:!elig.length;
+     return `<button class="tier ${TC[i]}" data-hire="${i}" ${dis?"disabled":""}><h3>${tn}</h3><div class="big">${c.ic}</div><div class="rules">${desc(i)}</div><div class="buy"><span>💎 ${pr}${pr<fu?`<del>${fu}</del>`:""}</span><small>${pr<fu?discV()+"% chegirma":"gem"}</small></div></button>`}).join("")}</div>
+   <div class="tgtrow">Kimni kuchaytiradi:
+     <button data-tm="rnd" class="${!one?"on":""}">Tasodifiy asosiy o‘yinchilar (o‘yindagidek)</button>
+     <button data-tm="one" class="${one?"on":""}">Faqat tanlangan${t?": "+esc(t.name):""}</button>
+     ${cat!=="spe"?`<span style="opacity:.8">· mos o‘yinchi: ${elig.length}</span>`:""}</div>
+   <div class="cnote">Eslatma: stat 100 ga yetsa yoki umumiy reyting +10 chegaraga yetsa, o‘sish e’lon qilingandan kam bo‘ladi; qolgan o‘sish berilgan statlarga teng bo‘linadi.${cat==="spe"?" O‘sish barcha statlar tanlangandan keyin beriladi.":""}</div>
+   <div class="cstat">STATISTIKA: ${c.st}</div>
+  </div>`;
+}
+function eligible(c){
+  const t=sel&&getSlot(sel)!=null?byId(getSlot(sel)):null;
+  if(tmode==="one")return t&&(c==="gk")===t.gk&&canUp(t)&&CAT[c].s.some(k=>room(k)>0)?[t]:[];
+  const ids=c==="gk"?teamIds():TEAM.xi.filter(x=>x!=null);
+  return ids.map(byId).filter(p=>p&&!p.spec&&(c==="gk")===p.gk&&(ctx(p),CAT[c].s.some(k=>room(k)>0)));
+}
+function hire(t){
+  const cost=price(cat,t),bonus=Math.random()<BONUS[t];
+  if(cat==="spe"){
+    const t1=sel&&getSlot(sel)!=null?byId(getSlot(sel)):null;
+    if(tmode==="one"&&t1&&!t1.gk&&canUp(t1)){startSpecial(t1,t,cost,bonus);return}
+    modal={kind:"spick",t,cost,bonus};renderModal();return}
+  const el=eligible(cat);if(!el.length)return;
+  snapBefore=snap();
+  const who=shuffle(el).slice(0,t+1),out=[];
+  who.forEach(p=>{ctx(p);const avail=CAT[cat].s.filter(k=>room(k)>0);
+    const picks=cat==="gk"?(t===2?avail:shuffle(avail).slice(0,1)):shuffle(avail).slice(0,t+1);
+    const amt={};picks.forEach(k=>amt[k]=(t+1)*(bonus?1.5:1));out.push({id:p.id,got:award(amt)})});
+  gems+=cost;
+  pushH(`${CAT[cat].n} ${TIER[t].toLowerCase()}: `+out.map(o=>byId(o.id).name.split(" ").slice(-1)[0]+" ("+Object.keys(o.got).map(k=>k+" +"+fmtG(o.got[k])).join(", ")+")").join("; "),cost);
+  modal={kind:"res",title:`${CAT[cat].en} ${TIER[t]}`,out,bonus,back:"coach"};renderModal();renderTeam();
+}
+function startSpecial(p,t,cost,bonus){
+  pending={id:p.id,t,cost,bonus,n:t+2,picks:[],pair:null,sel:[]};ctx(p);if(smode==="game")nextPair();
+  modal={kind:"spe"};renderModal();
+}
+function nextPair(){ctx(byId(pending.id));const av=OF.filter(k=>room(k)>0&&!pending.picks.includes(k));pending.pair=shuffle(av.length>=2?av:OF.filter(k=>room(k)>0)).slice(0,2)}
+function doneSpecial(list){
+  const p=pending,pl=byId(p.id);snapBefore=snap();ctx(pl);const amt={};list.forEach(k=>amt[k]=(amt[k]||0)+(p.t+1)*(p.bonus?1.5:1));
+  const got=award(amt);gems+=p.cost;
+  pushH(`Maxsus ${TIER[p.t].toLowerCase()}: ${pl.name.split(" ").slice(-1)[0]} (${Object.keys(got).map(k=>k+" +"+fmtG(got[k])).join(", ")})`,p.cost);
+  pending=null;modal={kind:"res",title:`SPECIAL ${TIER[p.t]}`,out:[{id:pl.id,got}],bonus:p.bonus,back:"coach"};renderModal();renderTeam();
+}
+function spickHTML(){
+  const m=modal,list=teamIds().map(byId).filter(p=>p&&!p.gk&&canUp(p)).sort((a,b)=>(b.spec?1:0)-(a.spec?1:0)||b.ovr-a.ovr);
+  return `<div class="box" style="width:820px"><button class="x" data-back="coach" aria-label="Orqaga">✕</button><h2>SPECIAL ${TIER[m.t]}: O‘YINCHINI TANLANG</h2>
+   <p class="note">O‘yinda maxsus murabbiy faqat maxsus kartalarni (Legacy, Classics va h.k.) kuchaytiradi. Ular birinchi turibdi, binafsha rangda. Jamoangizdagi kuchaytirsa bo‘ladigan o‘yinchilar:</p>
+   <div class="seg"><button data-mode="game" class="${smode==="game"?"on":""}">🎲 O‘yindagidek (ikkitadan biri)</button><button data-mode="free" class="${smode==="free"?"on":""}">✋ Erkin tanlov</button></div>
+   <div class="scroll"><div class="plist">${list.map(p=>card(p,{attr:`data-sp="${p.id}"`,lbl:p.spec?"maxsus":"oddiy"})).join("")||`<p class="note">Jamoada kuchaytirsa bo‘ladigan o‘yinchi yo‘q.</p>`}</div></div></div>`;
+}
+function speHTML(){
+  const p=pending,pl=byId(p.id);ctx(pl);
+  const head=`<button class="x" data-back="coach" aria-label="Bekor qilish">✕</button><h2>SPECIAL ${TIER[p.t]}: ${esc(pl.name.toUpperCase())}</h2>`;
+  if(smode==="game"){const pr=p.pair||[];
+    return `<div class="box" style="width:560px">${head}<p class="note">Har qadamda ikkita tasodifiy statdan bittasini tanlang. ${p.n} ta tanlovdan keyin har biriga +${p.t+1} beriladi.</p>
+     <div class="pair">${pr.map((k,i)=>{const v=pl.base[k]+add[k];return `${i?"<b>YOKI</b>":""}<button class="opt" data-pp="${k}"><b>${k}</b><div class="ci ${vc(v)}"><span>${v>=99.95?100:fmt(v)}</span></div><small>${EN[k]}</small></button>`}).join("")}</div>
+     <div class="cnt2">${p.picks.length}/${p.n}${p.picks.length?" · tanlandi: "+p.picks.join(", "):""}</div></div>`}
+  const av=OF.filter(k=>room(k)>0),need=Math.min(p.n,av.length);
+  return `<div class="box" style="width:620px">${head}<p class="note">Erkin rejim: istalgan ${p.n} ta statni belgilang, har biriga +${p.t+1}.</p>
+   <div class="chips">${av.map(k=>`<button class="chip${p.sel.includes(k)?" on":""}" data-fs="${k}">${k}<small>${fmt(pl.base[k]+add[k])}</small></button>`).join("")}</div>
+   <div class="cnt2">${p.sel.length}/${need}</div><button class="wide gr" id="fs-ok" ${p.sel.length===need?"":"disabled"}>✓ TASDIQLASH</button></div>`;
+}
+function resultHTML(){
+  const m=modal;
+  return `<div class="box" style="width:700px"><button class="x" data-back="${m.back}" aria-label="Yopish">✕</button><h2>${esc(m.title)}: NATIJA</h2>
+   ${m.bonus?`<div class="bonus">⚡ BONUS RIVOJLANISH! O‘sish 1,5 barobar bo‘ldi.</div>`:""}
+   <div class="scroll" style="display:flex;flex-direction:column;gap:8px">${m.out.map(o=>{const p=byId(o.id);ctx(p);const ks=Object.keys(o.got).filter(k=>o.got[k]>1e-9);
+     return `<div class="rrow">${card(p)}<div class="rstats"><div style="font-weight:900;font-size:13px">${esc(p.name)} · rivojlanish ${pc1(pct())}% · OVR ${p.ovr+ovrUp()}</div>${ks.map(k=>{const v=p.base[k]+add[k];return `<div class="rl"><span>${EN[k]}</span><span class="tr"><i style="width:${Math.min(100,v)}%"></i></span><span>${fmt(v)}</span><span class="gg">+${fmtG(o.got[k])}</span></div>`}).join("")||`<div class="rl"><span>O‘sish yo‘q (maksimal)</span></div>`}</div></div>`}).join("")}</div>
+   <div class="btns"><button class="wide" data-back="coach">YANA YOLLASH</button><button class="wide dk" data-close="modal">MAYDONGA QAYTISH</button></div></div>`;
+}
+function devHTML(p){
+  ctx(p);const pr=pct(),cls=p.spec?" sp":p.type==="Rare"?" rare":"";
+  return `<div class="devm${cls}"><button class="x" data-close="modal" aria-label="Yopish">✕</button>${card(p)}<h2>${esc(p.name.toUpperCase())}</h2>
+   <div class="dgrid">${keys().map(k=>{const v=p.base[k]+add[k];return `<div class="tile"><h5>${EN[k].toUpperCase()}</h5><div class="ci ${vc(v)}"><span>${v>=99.95?100:fmt(v)}</span></div><em>${add[k]>1e-9?"+"+fmtG(add[k]):""}</em></div>`}).join("")}
+   <div class="devbox"><h5>RIVOJLANISH</h5><div class="ring${pr>=99.95?" full":""}" style="--p:${pr}%"><div>${pr>=99.95?"100%":pc1(pr)+"%"}</div></div><p>OVR ${p.ovr+ovrUp()} → maks ${p.ovr+cap()}</p><p style="opacity:.8">${WG[GRP[p.pos0]||"MID"].n.split(" (")[0]} vaznlari</p></div></div></div>`;
+}
+
 /* ---------- qo'lda kuchaytirish ---------- */
 const tmp=()=>{const t={...add};ALL.forEach(k=>t[k]+=plan[k]);return t};
-function buildManual(){
-  keys().forEach(k=>plan[k]=Math.min(plan[k],plan[k]+room(k,tmp())));
-  $("mrows").innerHTML=keys().map(k=>`<div class="mrow"><div class="sl"><b>${UZ[k]}</b><small>${k} · ${W()[k].toFixed(3).replace(/0+$/,"").replace(/\.$/,"")}% / ball</small></div><button class="pm mi" data-m="${k}" data-d="-1" aria-label="${k} kamaytirish">−</button><input class="rg" type="range" id="r-${k}" data-r="${k}" min="0" step="0.1" value="0" aria-label="${k} ball"><button class="pm pl" data-m="${k}" data-d="1" aria-label="${k} oshirish">+</button><div class="val" id="v-${k}"></div><div class="eat" id="e-${k}"></div></div>`).join("");
-  syncManual();
+function manHTML(){
+  const p=byId(modal.id);ctx(p);if(!plan)plan=zero();
+  return `<div class="box" style="width:900px"><button class="x" data-close="modal" aria-label="Yopish">✕</button>
+   <div style="display:flex;gap:14px;align-items:center"><div style="position:relative;width:70px;height:100px" id="mcard"></div><div style="flex:1"><h2>QO‘LDA KUCHAYTIRISH: ${esc(p.name.toUpperCase())}</h2><p class="note">Har bir statga xohlagancha ball bering. O‘ngdagi sariq raqam shu stat bardan necha foiz yeyishini ko‘rsatadi (${WG[GRP[p.pos0]||"MID"].n} vaznlari).</p></div></div>
+   <div class="kv"><div><small>REYTING</small><b id="k-ovr"></b></div><div><small>O‘SISH</small><b id="k-gain"></b></div><div><small>BAR TO‘LDI</small><b id="k-used"></b></div><div><small>QOLDI</small><b id="k-left"></b></div></div>
+   <div class="prog"><i id="p-bar"></i></div>
+   <div class="scroll" id="mrows">${keys().map(k=>`<div class="mrow"><div class="sl"><b>${UZ[k]}</b><small>${k} · ${W()[k].toFixed(3).replace(/0+$/,"").replace(/\.$/,"")}% / ball</small></div><button class="pm" data-m="${k}" data-d="-1" aria-label="${k} kamaytirish">−</button><input class="rg" type="range" id="r-${k}" data-r="${k}" min="0" step="0.1" value="0" aria-label="${k} ball"><button class="pm pl" data-m="${k}" data-d="1" aria-label="${k} oshirish">+</button><div class="val" id="v-${k}"></div><div class="eat" id="e-${k}"></div></div>`).join("")}</div>
+   <div class="btns"><button class="wide dk" id="m-clear">TOZALASH</button><button class="wide dk" id="m-max">QOLGANINI TO‘LDIRISH</button><button class="wide gr" id="m-apply">✓ KARTAGA QO‘LLASH</button></div></div>`;
 }
 function syncManual(){
+  const p=byId(modal.id);ctx(p);
+  keys().forEach(k=>plan[k]=Math.min(plan[k],plan[k]+room(k,tmp())));
   const t=tmp();
-  keys().forEach(k=>{const r=$("r-"+k),mx=plan[k]+room(k,t);r.max=Math.max(.1,Math.round(mx*10)/10);r.value=plan[k];r.disabled=mx<=1e-6;r.style.setProperty("--p",(mx?plan[k]/mx*100:0)+"%");
-    const b=P.base[k]+add[k];$("v-"+k).innerHTML=`<span class="${vc(b)}">${fmt(b)}</span> → <b>${fmt(b+plan[k])}</b>${plan[k]>1e-9?`<em>+${fmtG(plan[k])}</em>`:""}`;
+  keys().forEach(k=>{const r=$("r-"+k),mx=plan[k]+room(k,t);r.max=Math.max(.1,Math.round(mx*10)/10);r.value=plan[k];r.disabled=mx<=1e-6;
+    const b=p.base[k]+add[k];$("v-"+k).innerHTML=`${fmt(b)} → <b>${fmt(b+plan[k])}</b>${plan[k]>1e-9?`<em>+${fmtG(plan[k])}</em>`:""}`;
     $("e-"+k).textContent=(plan[k]*W()[k]).toFixed(1)+"%";
     r.parentNode.querySelector('[data-d="-1"]').disabled=plan[k]<=1e-9;r.parentNode.querySelector('[data-d="1"]').disabled=room(k,t)<=1e-6});
-  cardFill("c2",t);
-  const up=ovrUp(t),p=pct(t);
-  $("k-ovr").textContent=`${P.ovr+ovrUp()} → ${P.ovr+up}`;$("k-gain").textContent=`+${up} / +${cap()}`;
-  $("k-used").textContent=(Math.floor(p*10)/10).toFixed(1)+"%";$("k-left").textContent=(Math.max(0,100-p)).toFixed(1)+"%";
-  $("p-bar").style.width=p+"%";$("p-txt").textContent=`${(Math.floor(p*10)/10).toFixed(1)}% · OVR ${P.ovr+up}`;
+  const up=ovrUp(t),pr=pct(t);
+  $("k-ovr").textContent=`${p.ovr+ovrUp()} → ${p.ovr+up}`;$("k-gain").textContent=`+${up} / +${cap()}`;
+  $("k-used").textContent=pc1(pr)+"%";$("k-left").textContent=Math.max(0,100-pr).toFixed(1)+"%";$("p-bar").style.width=pr+"%";
+  const sv={...add};Object.assign(add,t);$("mcard").innerHTML=card(p,{cls:" pcs"});Object.assign(add,sv);
 }
-$("mrows").addEventListener("input",e=>{const k=e.target.dataset.r;if(!k)return;const t=tmp();const mx=plan[k]+room(k,t);plan[k]=Math.max(0,Math.min(+e.target.value,mx));syncManual()});
-$("m-clear").onclick=()=>{plan=zero();syncManual()};
-$("m-max").onclick=()=>{keys().forEach(k=>{plan[k]+=room(k,tmp())});syncManual()};
-$("m-apply").onclick=()=>{const ks=keys().filter(k=>plan[k]>1e-9);if(!ks.length)return;const snap={...add};ks.forEach(k=>add[k]+=plan[k]);hist.push({txt:"Qo‘lda: "+ks.map(k=>k+" +"+fmtG(plan[k])).join(", "),cost:0,snap});plan=zero();lastRes=null;toast="Qo‘lda reja kartaga qo‘llandi.";render()};
-/* ---------- tugmalar ---------- */
+
+/* ---------- ma'lumot, qo'shish ---------- */
+function infoHTML(){
+  return `<div class="box rules" style="width:920px"><button class="x" data-close="modal" aria-label="Yopish">✕</button><h2>QOIDALAR VA TARIX</h2><div class="scroll">
+  <h3>Murabbiylar (o‘yin ekranlaridan tasdiqlangan)</h3>
+  <ul><li>Fitnes va Texnik: Common 1 tasodifiy o‘yinchi, 1 stat +1; Rare 2 o‘yinchi, 2 stat +2; Legendary 3 o‘yinchi, 3 stat +3. Narx 25/75/225 gem.</li>
+  <li>Darvozabon: Common 1 stat +1; Rare 1 stat +2; Legendary ikkala stat +3. Narx 15/40/150.</li>
+  <li>Maxsus: 1 o‘yinchi; 2/3/4 marta ikkita tasodifiy statdan biri tanlanadi, so‘ng har biriga +1/+2/+3. Narx 90/240/400.</li>
+  <li>Bonus ehtimoli 5/10/20%, bonusda o‘sish 1,5 barobar. Chegirma narxni pastga yaxlitlaydi (30% da 17/52/157).</li>
+  <li>Stat 100 ga yoki reyting +10 ga yetsa, ortgan o‘sish qolgan statlarga teng bo‘linadi. Oxirgi murabbiy barni aniq 100% gacha to‘ldiradi.</li>
+  <li>Rivojlanish bari: har 10% = +1 OVR, 100% = +10.</li>
+  <li>Taxmin: Fitnes va Texnik murabbiylar maydondagi 11 talikdan tasodifiy oddiy kartalarni tanlaydi, darvozabon murabbiyi jamoadagi darvozabonlarni. “Faqat tanlangan” rejimida faqat siz bosgan o‘yinchi kuchayadi.</li></ul>
+  <h3>Bitta stat balli bardan necha foiz oladi (pozitsiya bo‘yicha)</h3>
+  <table><tr><th>Guruh</th>${OF.map(k=>`<th>${k}</th>`).join("")}</tr>${["ATT","MID","DEF"].map(g=>`<tr><td>${WG[g].n}</td>${OF.map(k=>`<td>${WG[g].w[k]}</td>`).join("")}</tr>`).join("")}</table>
+  <p style="margin-top:6px">Darvozabon: GKR va GKH, 22 ball = 100% (tekshirilmagan). Markaziy va tayanch yarim himoyachilar uchun o‘yindan yozilgan video kelsa vaznlar aniqlashtiriladi.</p>
+  <h3>Tarix</h3><ul class="log">${hist.slice().reverse().map(h=>`<li><span>${esc(h.txt)}</span><span>${h.cost} gem</span></li>`).join("")||"<li>Hali murabbiy yollanmadi.</li>"}</ul>
+  </div></div>`;
+}
+function addHTML(){
+  return `<div class="box" style="width:860px"><button class="x" data-close="modal" aria-label="Yopish">✕</button><h2>O‘Z O‘YINCHINGIZNI QO‘SHISH</h2>
+  <p class="note">O‘yindagi kartangizdagi raqamlarni kiriting. Shu qurilmada saqlanadi va bazada “Meniki” bo‘lib chiqadi.</p>
+  <div class="form"><label class="w2">Ism<input id="a-name" maxlength="40"></label><label>Pozitsiya<select id="a-pos"></select></label><label>Karta<select id="a-type"><option>Legendary</option><option>Rare</option><option>Maxsus</option></select></label><label>OVR<input id="a-ovr" type="number" inputmode="numeric"></label>
+  <label>Maks OVR<input id="a-max" type="number" inputmode="numeric"></label></div>
+  <div class="form" id="a-stats"></div>
+  <p class="note" id="a-msg"></p>
+  <div class="btns"><button class="wide dk" id="a-fill">TANLANGAN O‘YINCHIDAN TO‘LDIRISH</button><button class="wide gr" id="a-save">✓ BAZAGA QO‘SHISH</button></div></div>`;
+}
+function addInit(){
+  $("a-pos").innerHTML=Object.keys(GRP).map(k=>`<option>${k}</option>`).join("");
+  const aStats=()=>{const gk=$("a-pos").value==="GK";$("a-stats").innerHTML=(gk?GKS:OF).map(k=>`<label>${k}<input id="as-${k}" type="number" step="0.1" min="1" max="100" inputmode="decimal"></label>`).join("")};
+  $("a-pos").onchange=aStats;aStats();
+  $("a-fill").onclick=()=>{const p=sel&&getSlot(sel)!=null?byId(getSlot(sel)):null;if(!p){$("a-msg").textContent="Avval maydondan o‘yinchini bosing.";return}
+    $("a-pos").value=p.pos0;aStats();$("a-ovr").value=p.ovr;$("a-max").value=p.max;$("a-type").value=p.spec?"Maxsus":p.type==="Rare"?"Rare":"Legendary";(p.gk?GKS:OF).forEach(k=>$("as-"+k).value=p.base[k].toFixed(1));$("a-name").value=p.name+" (mening)"};
+  $("a-save").onclick=()=>{const name=$("a-name").value.trim(),pos=$("a-pos").value,ovr=Math.round(+$("a-ovr").value),max=Math.round(+$("a-max").value);
+    if(!name||!(ovr>0)||!(max>=ovr)||max>ovr+10){$("a-msg").textContent="Ism, OVR va maksimalni to‘g‘ri kiriting (maksimal OVR dan 0–10 katta).";return}
+    const base={};let bad=false;ALL.forEach(k=>{const el=$("as-"+k);const v=el&&el.value!==""?+el.value:(el?NaN:0);if(el&&!(v>0))bad=true;base[k]=Math.max(0,Math.min(100,v||0))});
+    if(bad){$("a-msg").textContent="Hamma statlarni kiriting.";return}
+    const c={id:"c"+Date.now(),name,pos,ovr,max,type:$("a-type").value,base};CUST.unshift(c);ls.set("dls27.custom",CUST);
+    const target=sel||firstEmpty()||"subs:7";setSlot(target,c.id);sel=target;modal=null;$("modal").innerHTML="";renderAll();toastMsg(name+" bazaga qo‘shildi va jamoaga qo‘yildi.")};
+}
+
+/* ---------- umumiy ---------- */
+let tt=null;function toastMsg(s){const t=$("toast");t.textContent=s;t.classList.remove("hide");clearTimeout(tt);tt=setTimeout(()=>t.classList.add("hide"),2600)}
+function renderAll(){renderTeam();renderSide();if(!$("res").classList.contains("hide"))renderRes();if(modal)renderModal()}
+
 document.addEventListener("click",e=>{
+  const d=e.target.closest("[data-delc]");
+  if(d){e.stopPropagation();const id=d.dataset.delc;CUST=CUST.filter(c=>c.id!==id);ls.set("dls27.custom",CUST);
+    ["xi","subs"].forEach(a=>TEAM[a]=TEAM[a].map(x=>x===id?null:x));delete ST[id];renderAll();return}
   const b=e.target.closest("button");if(!b||b.disabled)return;
-  if(b.dataset.v){document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("act",x.dataset.view===b.dataset.v));document.querySelectorAll("#vnav button").forEach(x=>x.classList.toggle("on",x===b));scrollTo(0,0);return}
-  if(b.dataset.cat){if(pending)return;cat=b.dataset.cat;lastRes=null;toast="";render();return}
-  if(b.dataset.mode){if(pending)return;smode=b.dataset.mode;ls.set("dls27.smode",smode);render();return}
-  if(b.dataset.hire){hire(cat,+b.dataset.hire);return}
-  if(b.dataset.pp){pending.picks.push(b.dataset.pp);if(pending.picks.length>=pending.n||!OF.some(k=>room(k)>0)){doneSpecial(pending.picks);return}nextPair();renderPick();return}
-  if(b.dataset.fs){const s=pending.sel,k=b.dataset.fs,i=s.indexOf(k);if(i>=0)s.splice(i,1);else if(s.length<pending.n)s.push(k);renderPick();return}
+  const ds=b.dataset;
+  if(ds.close){if(ds.close==="side"){sel=null;swapFrom=null;renderAll()}else if(ds.close==="res"){$("res").classList.add("hide");renderAll();if(swapFrom)toastMsg("Almashtiriladigan kartani bosing (bekor qilish uchun o‘sha kartani qayta bosing).")}else closeModal();return}
+  if(ds.back){pending=null;openModal(ds.back);return}
+  if(ds.slot){
+    const s=ds.slot;
+    if(swapFrom&&swapFrom!==s){const a=getSlot(swapFrom),c=getSlot(s);setSlot(swapFrom,c);setSlot(s,a);sel=s;swapFrom=null;renderAll();toastMsg("Almashtirildi.");return}
+    if(getSlot(s)==null){sel=s;openRes("fill");renderTeam();return}
+    sel=sel===s&&!swapFrom?null:s;swapFrom=null;renderAll();return}
+  if(ds.rp){placeFromRes(ds.rp);return}
+  if(ds.rf!==undefined){rf=ds.rf;renderRes();return}
+  if(ds.oc){cat=ds.oc;openModal("coach");return}
+  if(ds.cat){cat=ds.cat;renderModal();return}
+  if(ds.tm){tmode=ds.tm;ls.set("dls27.tmode",tmode);renderModal();renderTeam();renderSide();return}
+  if(ds.hire){hire(+ds.hire);return}
+  if(ds.mode){smode=ds.mode;ls.set("dls27.smode",smode);renderModal();return}
+  if(ds.sp){startSpecial(byId(ds.sp),modal.t,modal.cost,modal.bonus);return}
+  if(ds.pp){pending.picks.push(ds.pp);ctx(byId(pending.id));if(pending.picks.length>=pending.n||!OF.some(k=>room(k)>0)){doneSpecial(pending.picks);return}nextPair();renderModal();return}
+  if(ds.fs){const s=pending.sel,k=ds.fs,i=s.indexOf(k);if(i>=0)s.splice(i,1);else if(s.length<pending.n)s.push(k);renderModal();return}
   if(b.id==="fs-ok"){doneSpecial(pending.sel);return}
-  if(b.dataset.m){const k=b.dataset.m,d=+b.dataset.d;plan[k]=d>0?plan[k]+Math.min(1,room(k,tmp())):Math.max(0,Math.ceil(plan[k]-1e-9)-1);syncManual();return}
-  if(b.dataset.pid){load(ALLP().find(p=>String(p.id)===b.dataset.pid));if(innerWidth<900)scrollTo({top:0,behavior:"smooth"});return}
+  if(ds.m){const k=ds.m,dd=+ds.d;ctx(byId(modal.id));plan[k]=dd>0?plan[k]+Math.min(1,room(k,tmp())):Math.max(0,Math.ceil(plan[k]-1e-9)-1);syncManual();return}
+  if(b.id==="m-clear"){plan=zero();syncManual();return}
+  if(b.id==="m-max"){ctx(byId(modal.id));keys().forEach(k=>{plan[k]+=room(k,tmp())});syncManual();return}
+  if(b.id==="m-apply"){const p=byId(modal.id);ctx(p);const ks=keys().filter(k=>plan[k]>1e-9);if(!ks.length)return;snapBefore=snap();ks.forEach(k=>add[k]+=plan[k]);
+    pushH("Qo‘lda: "+p.name.split(" ").slice(-1)[0]+" ("+ks.map(k=>k+" +"+fmtG(plan[k])).join(", ")+")",0);plan=zero();modal=null;$("modal").innerHTML="";renderAll();toastMsg("Qo‘lda reja kartaga qo‘llandi.");return}
+  if(ds.act){const p=byId(getSlot(sel));const a=ds.act;
+    if(a==="dev")openModal("dev",{id:p.id});
+    else if(a==="man"){plan=zero();openModal("man",{id:p.id})}
+    else if(a==="spe"){cat="spe";tmode="one";ls.set("dls27.tmode",tmode);openModal("coach")}
+    else if(a==="one"){tmode=tmode==="one"?"rnd":"one";ls.set("dls27.tmode",tmode);renderAll()}
+    else if(a==="clr"){snapBefore=snap();ST[p.id]=zero();pushH("Tozalandi: "+p.name,0);renderAll()}
+    else if(a==="rm"){setSlot(sel,null);sel=null;renderAll()}
+    else if(a==="coach"){cat=p.gk?"gk":cat==="gk"?"fit":cat;openModal("coach")}
+    else if(a==="swap"){swapFrom=sel;renderAll();toastMsg("Endi almashtiriladigan kartani bosing yoki zaxiradan tanlang.");openRes("swap");$("side").classList.add("hide")}
+    return}
 });
-$("undo").onclick=()=>{const h=hist.pop();if(!h)return;add=h.snap;gems-=h.cost;lastRes=null;toast="Oxirgi qadam bekor qilindi.";render()};
-$("reset").onclick=()=>{add=zero();plan=zero();gems=0;hist=[];pending=null;lastRes=null;toast="";render()};
+$("b-form").onclick=()=>{TEAM.f=FN[(FN.indexOf(TEAM.f)+1)%FN.length];renderTeam()};
+$("b-res").onclick=()=>openRes("browse");
+$("b-add").onclick=()=>openModal("add");
+$("b-info").onclick=()=>openModal("info");
+$("b-undo").onclick=()=>{const h=hist.pop();if(!h){toastMsg("Bekor qiladigan qadam yo‘q.");return}const s=JSON.parse(h.s);ST=s.ST;gems=s.gems;renderAll();toastMsg("Bekor qilindi: "+h.txt)};
+$("b-reset").onclick=()=>{snapBefore=snap();pushH("Hammasi boshidan",0);ST={};gems=0;renderAll();toastMsg("Barcha kuchaytirishlar tozalandi (↶ bilan qaytarish mumkin).")};
 $("disc").innerHTML=DISC.map(d=>`<option value="${d}">${d}%</option>`).join("");$("disc").value=ls.get("dls27.disc",30);
-$("disc").onchange=()=>{ls.set("dls27.disc",+$("disc").value);render()};
-/* ---------- baza ---------- */
-const POSF={"":"Barcha pozitsiya",GK:"GK",DEF:"Himoya",MID:"Yarim himoya",ATT:"Hujum"};
-$("fpos").innerHTML=Object.entries(POSF).map(([v,t])=>`<option value="${v}">${t}</option>`).join("");
-$("ftype").innerHTML=`<option value="">Barcha karta</option><option value="C">Meniki</option><option value="Legendary">Legendary</option><option value="Rare">Rare</option><option value="S">Maxsus kartalar</option>`;
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-function renderList(){
-  const q=norm($("q").value.trim()),fp=$("fpos").value,ft=$("ftype").value;
-  const r=ALLP().filter(p=>(!q||norm(p.name).includes(q))&&(!fp||(fp==="GK"?p.gk:GRP[p.pos0]===fp))&&(!ft||(ft==="C"?p.cust:ft==="S"?p.spec:!p.spec&&p.type===ft)));
-  $("res").innerHTML=r.slice(0,60).map(p=>`<button class="prow${P&&p.id===P.id?" on":""}" data-pid="${p.id}"><span class="o">${p.ovr}</span><span><span class="n">${esc(p.name)}</span><small>${esc(p.posTxt)} · maks ${p.max}${p.cust?` · <span class="del" data-delc="${p.id}">o‘chirish</span>`:""}</small></span><span class="ty ${p.spec?"S":p.type==="Legendary"?"L":""}">${p.cust?"Meniki":esc(p.type)}</span></button>`).join("")||`<p class="note">Hech kim topilmadi.</p>`;
-}
-["q","fpos","ftype"].forEach(id=>$(id).addEventListener("input",renderList));
-function load(p){P=p;add=zero();plan=zero();gems=0;hist=[];pending=null;lastRes=null;toast="";if(isGK())cat="gk";else if(cat==="gk")cat="fit";ls.set("dls27.cur",p.id);render();renderList()}
-$("a-pos").innerHTML=Object.keys(GRP).map(k=>`<option>${k}</option>`).join("");
-function aStats(){const gk=$("a-pos").value==="GK";$("a-stats").innerHTML=(gk?GKS:OF).map(k=>`<label>${k}<input id="as-${k}" type="number" step="0.1" min="1" max="100" inputmode="decimal"></label>`).join("")}
-$("a-pos").onchange=aStats;aStats();
-$("a-fill").onclick=()=>{$("a-pos").value=P.pos0;aStats();$("a-ovr").value=P.ovr;$("a-max").value=P.max;$("a-type").value=P.spec?"Maxsus":P.type;(P.gk?GKS:OF).forEach(k=>$("as-"+k).value=P.base[k].toFixed(1));$("a-name").value=P.name+" (mening)"};
-$("a-save").onclick=()=>{const name=$("a-name").value.trim(),pos=$("a-pos").value,ovr=Math.round(+$("a-ovr").value),max=Math.round(+$("a-max").value);
-  if(!name||!(ovr>0)||!(max>=ovr)||max>ovr+10){$("a-msg").textContent="Ism, OVR va maksimalni to‘g‘ri kiriting (maksimal OVR dan 0–10 katta).";return}
-  const base={};ALL.forEach(k=>{const el=$("as-"+k);const v=el&&el.value!==""?+el.value:P.base[k];base[k]=Math.max(1,Math.min(100,v))});
-  const c={id:"c"+Date.now(),name,pos,ovr,max,type:$("a-type").value,base};CUST.unshift(c);ls.set("dls27.custom",CUST);$("a-msg").textContent=name+" bazaga qo‘shildi (shu qurilmada saqlanadi).";load(mkP(c))};
-document.addEventListener("click",e=>{const d=e.target.closest("[data-delc]");if(!d)return;e.stopPropagation();CUST=CUST.filter(c=>c.id!==d.dataset.delc);ls.set("dls27.custom",CUST);renderList()},true);
-$("wtable").innerHTML=`<table><tr><th>Guruh</th>${OF.map(k=>`<th>${k}</th>`).join("")}</tr>${["ATT","MID","DEF"].map(g=>`<tr><td>${WG[g].n}</td>${OF.map(k=>`<td>${WG[g].w[k]}</td>`).join("")}</tr>`).join("")}</table>`;
+$("disc").onchange=()=>{ls.set("dls27.disc",+$("disc").value);if(modal)renderModal()};
+["rq","rsort","rtype"].forEach(id=>$(id).addEventListener("input",renderRes));
+$("modal").addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.r;if(!k)return;ctx(byId(modal.id));const t=tmp();const mx=plan[k]+room(k,t);plan[k]=Math.max(0,Math.min(+e.target.value,mx));syncManual()});
+function fit(){const st=$("stage"),w=innerWidth,h=innerHeight,s=Math.min(w/1200,h/560);st.style.transform=`scale(${s})`;$("wrap").style.cssText=`width:${w}px;height:${h}px`}
+addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,200));fit();
 document.getElementById("nojs").remove();
-load(ALLP().find(p=>p.id===ls.get("dls27.cur",0))||DBP.find(p=>/Mbapp/.test(p.name)&&!p.spec)||DBP[0]);
+renderAll();
 }
 </script>
 <script>
 (function(){var t=window.Telegram&&Telegram.WebApp;if(!t||!t.initData&&t.platform==='unknown')return;
-try{t.ready();t.expand();t.setHeaderColor&&t.setHeaderColor('#0a1628');t.setBackgroundColor&&t.setBackgroundColor('#0a1628');
-if(t.isVersionAtLeast&&t.isVersionAtLeast('7.7'))t.disableVerticalSwipes();}catch(e){}})();
+try{t.ready();t.expand();t.setHeaderColor&&t.setHeaderColor('#0b1a33');t.setBackgroundColor&&t.setBackgroundColor('#06101f');
+if(t.isVersionAtLeast&&t.isVersionAtLeast('7.7'))t.disableVerticalSwipes();}catch(e){}
+setTimeout(function(){window.dispatchEvent(new Event('resize'))},300);t.onEvent&&t.onEvent('viewportChanged',function(){window.dispatchEvent(new Event('resize'))});})();
 </script>
 </body>
 </html>
