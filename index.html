@@ -187,6 +187,20 @@ body{min-height:var(--tg-viewport-stable-height,100vh);padding-bottom:env(safe-a
  .mrow .val{font-size:13px;text-align:left}.mrow .eat{font-size:12px;padding:4px 0}
  h2{font-size:22px}.sub{font-size:12px;margin-bottom:6px}
 }
+
+html,body{overflow-x:hidden}
+.grid{grid-template-columns:340px minmax(0,1fr)}
+.vnav{display:none;gap:6px;padding:6px 10px;background:#0b1a30;border-bottom:2px solid var(--line);position:sticky;top:var(--toph,52px);z-index:19}
+.vnav button{flex:1;border-radius:9px;padding:8px 4px;font-weight:900;font-size:14px;background:var(--ink);box-shadow:inset 0 -3px #26334a}
+.vnav button.on{background:linear-gradient(#5cc6ff,#1f86e6);box-shadow:inset 0 -3px #145fae}
+@media (max-width:1100px),(orientation:landscape) and (max-height:520px){
+ .vnav{display:flex}
+ [data-view]:not(.act){display:none!important}
+}
+@media (orientation:landscape) and (max-height:520px){
+ .top{position:static}.vnav{top:0;padding:4px 8px}.vnav button{padding:5px 4px;font-size:12px}
+ .grid{grid-template-columns:230px minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -197,9 +211,10 @@ body{min-height:var(--tg-viewport-stable-height,100vh);padding-bottom:env(safe-a
     <div class="gem" title="Sarflangan gem"><i></i><span id="gems">0</span></div>
   </div>
 </header>
+<nav class="vnav" id="vnav"><button data-v="coach" class="on">⚽ Murabbiylar</button><button data-v="manual">🎚 Qo‘lda</button><button data-v="rules">📖 Qoidalar</button></nav>
 <div id="nojs" style="background:#ffd23f;color:#1a1400;font-weight:800;padding:12px 16px;text-align:center">Bu oynada JavaScript ishlamayapti, shuning uchun o‘yinchilar chiqmaydi. Faylni Safari yoki Chrome brauzerida oching.</div>
 <main>
-  <div class="grid">
+  <div class="grid act" data-view="coach">
     <aside class="panel">
       <div class="card" id="card"><div class="o" id="c-ovr">0</div><div class="up hide" id="c-up"></div><div class="sil"></div><div class="nm" id="c-nm"></div><div class="pos" id="c-pos"></div></div>
       <div class="meta"><div>Karta<b><span class="badge" id="m-type"></span></b></div><div>Hozir<b id="m-now"></b></div><div>Maksimal<b id="m-max"></b></div></div>
@@ -246,7 +261,7 @@ body{min-height:var(--tg-viewport-stable-height,100vh);padding-bottom:env(safe-a
     </section>
   </div>
 
-  <section class="panel">
+  <section class="panel" data-view="manual">
     <h2>QO‘LDA <span>KUCHAYTIRISH</span></h2>
     <p class="sub">Har bir statni − / + yoki slayder bilan oshiring. Bar 100% bo‘lganda OVR +10 bo‘ladi, har 10% = +1.</p>
     <div class="mgrid">
@@ -271,8 +286,8 @@ body{min-height:var(--tg-viewport-stable-height,100vh);padding-bottom:env(safe-a
     </div>
   </section>
 
-  <section class="panel">
-    <details>
+  <section class="panel" data-view="rules">
+    <details open>
       <summary>Qoidalar va stat vaznlari</summary>
       <table>
         <tr><th>Murabbiy</th><th>Common</th><th>Rare</th><th>Legendary</th></tr>
@@ -438,6 +453,7 @@ $("m-apply").onclick=()=>{const ks=keys().filter(k=>plan[k]>1e-9);if(!ks.length)
 /* ---------- tugmalar ---------- */
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.v){document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("act",x.dataset.view===b.dataset.v));document.querySelectorAll("#vnav button").forEach(x=>x.classList.toggle("on",x===b));scrollTo(0,0);return}
   if(b.dataset.cat){if(pending)return;cat=b.dataset.cat;lastRes=null;toast="";render();return}
   if(b.dataset.mode){if(pending)return;smode=b.dataset.mode;ls.set("dls27.smode",smode);render();return}
   if(b.dataset.hire){hire(cat,+b.dataset.hire);return}
